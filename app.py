@@ -1,5 +1,4 @@
 import streamlit as st
-import plotly.express as px
 import pandas as pd
 
 st.set_page_config(
@@ -57,12 +56,6 @@ div.stButton > button {
     gap: 18px;
     width: 100%;
     padding: 10px 0;
-}
-
-.bps-header img {
-    width: 85px;
-    height: auto;
-    object-fit: contain;
 }
 
 .bps-title {
@@ -144,6 +137,7 @@ if menu == "Beranda":
     b.metric("📈 Inflasi", "Data BPS")
     c.metric("📉 Deflasi", "Data BPS")
 
+    # GRAFIK INFLASI DAN DEFLASI
     st.markdown("## Perkembangan Inflasi dan Deflasi")
 
     data = pd.DataFrame({
@@ -152,22 +146,19 @@ if menu == "Beranda":
         "Deflasi": [0, 0, 0, 0, 0, 0]
     })
 
-    fig = px.line(
-        data,
-        x="Bulan",
-        y=["Inflasi", "Deflasi"],
-        markers=True,
-        title="Contoh Tampilan Grafik Bulanan"
+    grafik = data.set_index("Bulan")
+
+    st.line_chart(
+        grafik,
+        use_container_width=True
     )
 
-    fig.update_layout(
-        paper_bgcolor="#F7F2EA",
-        plot_bgcolor="#FFFFFF",
-        font_color="#493326"
+    st.caption(
+        "Grafik masih berupa contoh tampilan. "
+        "Angka nol akan diganti dengan data resmi BPS."
     )
 
-    st.plotly_chart(fig, use_container_width=True)
-
+    # KOMODITAS PANGAN
     st.markdown("## Mengenal Komoditas Pangan")
 
     x, y, z = st.columns(3)
@@ -177,22 +168,23 @@ if menu == "Beranda":
             "https://images.unsplash.com/photo-1586201375761-83865001e31c",
             use_container_width=True
         )
-        st.markdown("*Beras*")
+        st.markdown("Beras")
 
     with y:
         st.image(
             "https://images.unsplash.com/photo-1588252303782-cb80119abd6d",
             use_container_width=True
         )
-        st.markdown("*Cabai*")
+        st.markdown("Cabai")
 
     with z:
         st.image(
             "https://images.unsplash.com/photo-1508747703725-719777637510",
             use_container_width=True
         )
-        st.markdown("*Bahan Pangan*")
+        st.markdown("Bahan Pangan")
 
+    # TENTANG SIHARGA
     st.markdown("## Tentang SIHARGA")
 
     st.write("""
