@@ -1,226 +1,224 @@
+import os
+import base64
 import streamlit as st
 import pandas as pd
 
 st.set_page_config(
     page_title="SIHARGA | BPS Kota Bengkulu",
     page_icon="📊",
-    layout="wide"
+    layout="wide",
 )
 
-# WARNA DAN TAMPILAN
-st.markdown("""
+# ============ PALET WARNA ============
+# kopi tua, krem, kuning kunyit (aksen), hijau sage (deflasi), merah bata (inflasi)
+KOPI, KREM, KUNYIT = "#3B2A20", "#FBF8F3", "#E0A526"
+SAGE, BATA, GARIS = "#5E8C6A", "#B5483A", "#E8DDCC"
+
+# ============ CSS ============
+st.markdown(f"""
 <style>
-.stApp {
-    background: #F7F2EA;
-    color: #493326;
-}
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap');
 
-.block-container {
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-    padding-left: 3rem;
-    padding-right: 3rem;
-    max-width: 100%;
-}
+html, body, .stApp {{ font-family:'Plus Jakarta Sans',sans-serif; }}
+.stApp {{ background:{KREM}; color:{KOPI}; }}
+#MainMenu, footer, header {{ visibility:hidden; }}
+.block-container {{ padding:4.5rem 3rem 3rem; max-width:1250px; }}
 
-h1, h2, h3 {
-    color: #493326;
-}
+h1,h2,h3 {{ font-family:'Fraunces',serif; color:{KOPI}; letter-spacing:-0.5px; }}
+p, li {{ color:#6B5849; line-height:1.7; }}
 
-p {
-    color: #665345;
-}
+/* ---------- Header ---------- */
+.brand {{ display:flex; align-items:center; gap:16px; padding:6px 0 2px; overflow:visible; }}
+.brand img {{ height:60px; width:auto; flex-shrink:0; display:block; }}
+.brand .nama {{ font-family:'Fraunces',serif; font-weight:800; font-size:22px; color:{KOPI}; line-height:1.1; }}
+.brand .kota {{ font-size:13px; color:#8A6F58; letter-spacing:.5px; }}
 
-[data-testid="stMetric"] {
-    background: #FFFFFF;
-    border: 1px solid #E5D7C5;
-    padding: 20px;
-    border-radius: 15px;
-}
+/* ---------- Menu pill ---------- */
+div[role="radiogroup"] {{ gap:8px; flex-wrap:wrap; }}
+div[role="radiogroup"] > label {{
+    background:#fff; border:1px solid {GARIS}; border-radius:999px;
+    padding:8px 22px; cursor:pointer; transition:.2s;
+}}
+div[role="radiogroup"] > label:hover {{ border-color:{KUNYIT}; }}
+div[role="radiogroup"] > label > div:first-child {{ display:none; }}
+div[role="radiogroup"] > label p {{ color:{KOPI}; font-weight:600; font-size:14px; margin:0; }}
+div[role="radiogroup"] > label:has(input:checked) {{ background:{KOPI}; border-color:{KOPI}; }}
+div[role="radiogroup"] > label:has(input:checked) p {{ color:{KREM}; }}
 
-[data-testid="stMetricValue"] {
-    color: #493326;
-}
+/* ---------- Hero ---------- */
+.hero {{
+    position:relative; overflow:hidden; border-radius:28px; padding:64px 56px 56px;
+    background:
+        radial-gradient(circle at 88% 15%, rgba(224,165,38,.35), transparent 38%),
+        linear-gradient(135deg,{KOPI} 0%,#5A4030 100%);
+}}
+.hero::after {{
+    content:"Rp"; position:absolute; right:40px; bottom:-60px;
+    font-family:'Fraunces',serif; font-weight:800; font-size:260px;
+    color:rgba(255,255,255,.05); line-height:1;
+}}
+.hero .tag {{
+    display:inline-block; background:rgba(224,165,38,.18); color:{KUNYIT};
+    padding:6px 14px; border-radius:999px; font-size:13px; font-weight:700; margin-bottom:18px;
+}}
+.hero h1 {{ color:#fff; font-size:clamp(34px,5vw,58px); line-height:1.08; margin:0 0 16px; max-width:760px; }}
+.hero p {{ color:#E6D9C7; font-size:17px; max-width:600px; margin:0; }}
 
-div.stButton > button {
-    background: #795B45;
-    color: white;
-    border-radius: 10px;
-    border: none;
-}
+/* ---------- Ticker komoditas ---------- */
+.ticker {{ overflow:hidden; margin:22px 0 6px; border-block:1px solid {GARIS}; padding:12px 0; background:#fff; border-radius:14px; }}
+.ticker-track {{ display:flex; gap:44px; width:max-content; animation:geser 32s linear infinite; }}
+.ticker-track span {{ font-weight:600; font-size:14px; color:{KOPI}; white-space:nowrap; }}
+.ticker-track b {{ color:{KUNYIT}; margin-right:8px; }}
+@keyframes geser {{ to {{ transform:translateX(-50%); }} }}
+@media (prefers-reduced-motion: reduce) {{ .ticker-track {{ animation:none; }} }}
 
-/* HEADER BPS */
-.bps-header {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    width: 100%;
-    padding: 10px 0;
-}
+/* ---------- Kartu angka ---------- */
+.kartu {{
+    background:#fff; border:1px solid {GARIS}; border-radius:20px; padding:26px 26px 22px;
+    border-top:5px solid {KUNYIT}; height:100%;
+}}
+.kartu.naik {{ border-top-color:{BATA}; }}
+.kartu.turun {{ border-top-color:{SAGE}; }}
+.kartu .label {{ font-size:14px; color:#8A6F58; font-weight:600; }}
+.kartu .nilai {{ font-family:'Fraunces',serif; font-size:40px; font-weight:800; color:{KOPI}; margin:6px 0 2px; }}
+.kartu .ket {{ font-size:13px; color:#8A6F58; }}
 
-.bps-title {
-    font-size: clamp(16px, 2.5vw, 25px);
-    font-weight: 800;
-    color: #493326;
-    line-height: 1.3;
-    overflow-wrap: break-word;
-}
+/* ---------- Komoditas ---------- */
+.komo {{
+    background:#fff; border:1px solid {GARIS}; border-radius:18px; padding:22px; text-align:center;
+}}
+.komo .ikon {{ font-size:40px; }}
+.komo .nm {{ font-weight:700; color:{KOPI}; margin-top:6px; }}
+.komo .hg {{ font-size:13px; color:#8A6F58; }}
 
-.bps-subtitle {
-    font-size: 16px;
-    color: #795B45;
-    margin-top: 4px;
-}
+/* ---------- Tentang ---------- */
+.tentang {{
+    background:#F3EADB; border-radius:22px; padding:34px 38px; border-left:6px solid {KUNYIT};
+}}
+.tentang h3 {{ margin-top:0; }}
+
+/* ---------- Footer ---------- */
+.foot {{ background:{KOPI}; border-radius:22px; padding:30px; text-align:center; margin-top:48px; }}
+.foot .a {{ font-family:'Fraunces',serif; color:{KREM}; font-size:20px; font-weight:800; }}
+.foot .b {{ color:#CDBBA5; font-size:14px; margin-top:4px; }}
+
+.judul-halaman {{ margin:26px 0 6px; }}
 </style>
 """, unsafe_allow_html=True)
 
-# HEADER BPS
-logo, identitas = st.columns([1, 8], gap="small")
+# ============ HEADER ============
+def logo_html(path="logo bps.webp"):
+    if not os.path.exists(path):
+        return ""
+    with open(path, "rb") as f:
+        b64 = base64.b64encode(f.read()).decode()
+    return f'<img src="data:image/webp;base64,{b64}" alt="Logo BPS">'
 
-with logo:
-    st.image("logo bps.webp", width=85)
-
-with identitas:
-    st.markdown("""
-    <div style="padding: 10px 0;">
-        <div class="bps-title">BADAN PUSAT STATISTIK</div>
-        <div class="bps-subtitle">KOTA BENGKULU</div>
+st.markdown(f"""
+<div class="brand">
+    {logo_html()}
+    <div>
+        <div class="nama">SIHARGA</div>
+        <div class="kota">Badan Pusat Statistik Kota Bengkulu</div>
     </div>
-    """, unsafe_allow_html=True)
+</div>
+""", unsafe_allow_html=True)
 
-st.divider()
-
-# MENU
+st.write("")
 menu = st.radio(
     "Navigasi",
     ["Beranda", "Data IHK", "Inflasi", "Deflasi", "Analisis Harga"],
     horizontal=True,
-    label_visibility="collapsed"
+    label_visibility="collapsed",
 )
 
-st.divider()
-
-# BERANDA
+# ============ BERANDA ============
 if menu == "Beranda":
-
     st.markdown("""
-    <div style="
-        background:linear-gradient(110deg,#493326,#795B45);
-        padding:45px;
-        border-radius:22px;
-        color:white;">
-        <p style="color:#E9DDCC;letter-spacing:3px;">
-        SISTEM INFORMASI HARGA DAN ANALISIS
-        </p>
-        <h1 style="color:white;font-size:44px;">
-        Selamat Datang di SIHARGA
-        </h1>
-        <p style="color:#F7F2EA;font-size:17px;">
-        Mengenal perkembangan Indeks Harga Konsumen,
-        inflasi, deflasi, dan perubahan harga di Kota Bengkulu.
-        </p>
+    <div class="hero">
+        <span class="tag">Sistem Informasi Harga dan Analisis</span>
+        <h1>Pantau harga di Kota Bengkulu, dengan data resmi BPS.</h1>
+        <p>Lihat perkembangan Indeks Harga Konsumen, inflasi, deflasi,
+        dan perubahan harga komoditas dalam satu tempat.</p>
     </div>
     """, unsafe_allow_html=True)
 
-    st.write("")
+    # Ticker komoditas
+    item = ["Beras", "Cabai Merah", "Cabai Rawit", "Bawang Merah", "Minyak Goreng",
+            "Telur Ayam", "Daging Ayam", "Gula Pasir"]
+    isi = "".join(f"<span><b>●</b>{i}</span>" for i in item) * 2
+    st.markdown(f'<div class="ticker"><div class="ticker-track">{isi}</div></div>',
+                unsafe_allow_html=True)
 
-    st.image(
-        "https://images.unsplash.com/photo-1460925895917-afdab827c52f",
-        use_container_width=True
-    )
+    # Kartu ringkasan
+    st.markdown("## Ringkasan statistik")
+    a, b, c = st.columns(3, gap="large")
+    a.markdown("""<div class="kartu">
+        <div class="label">Indeks Harga Konsumen</div>
+        <div class="nilai">—</div>
+        <div class="ket">Isi dengan angka IHK terbaru</div></div>""", unsafe_allow_html=True)
+    b.markdown("""<div class="kartu naik">
+        <div class="label">Inflasi</div>
+        <div class="nilai">— %</div>
+        <div class="ket">Kenaikan harga bulan ini</div></div>""", unsafe_allow_html=True)
+    c.markdown("""<div class="kartu turun">
+        <div class="label">Deflasi</div>
+        <div class="nilai">— %</div>
+        <div class="ket">Penurunan harga bulan ini</div></div>""", unsafe_allow_html=True)
 
-    st.markdown("## Ringkasan Informasi Statistik")
-
-    a, b, c = st.columns(3)
-
-    a.metric("📊 Indeks Harga Konsumen", "Data BPS")
-    b.metric("📈 Inflasi", "Data BPS")
-    c.metric("📉 Deflasi", "Data BPS")
-
-    # GRAFIK INFLASI DAN DEFLASI
-    st.markdown("## Perkembangan Inflasi dan Deflasi")
-
+    # Grafik
+    st.markdown("## Perkembangan inflasi dan deflasi")
     data = pd.DataFrame({
         "Bulan": ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun"],
         "Inflasi": [0, 0, 0, 0, 0, 0],
-        "Deflasi": [0, 0, 0, 0, 0, 0]
-    })
+        "Deflasi": [0, 0, 0, 0, 0, 0],
+    }).set_index("Bulan")
 
-    grafik = data.set_index("Bulan")
+    st.area_chart(data, color=[BATA, SAGE], height=320)
+    st.caption("Grafik masih contoh tampilan. Angka nol akan diganti dengan data resmi BPS.")
 
-    st.line_chart(
-        grafik,
-        use_container_width=True
-    )
+    # Komoditas
+    st.markdown("## Komoditas yang dipantau")
+    daftar = [("🍚", "Beras"), ("🌶️", "Cabai"), ("🧅", "Bawang"), ("🥚", "Telur")]
+    for kolom, (ikon, nama) in zip(st.columns(4, gap="medium"), daftar):
+        kolom.markdown(f"""<div class="komo">
+            <div class="ikon">{ikon}</div>
+            <div class="nm">{nama}</div>
+            <div class="hg">Harga: —</div></div>""", unsafe_allow_html=True)
 
-    st.caption(
-        "Grafik masih berupa contoh tampilan. "
-        "Angka nol akan diganti dengan data resmi BPS."
-    )
+    # Tentang
+    st.write("")
+    st.markdown("""
+    <div class="tentang">
+        <h3>Tentang SIHARGA</h3>
+        <p style="max-width:760px;margin:0;">
+        SIHARGA menyajikan perkembangan Indeks Harga Konsumen, inflasi, deflasi,
+        dan analisis harga di Kota Bengkulu. Seluruh informasi disusun dari
+        publikasi resmi Badan Pusat Statistik.</p>
+    </div>
+    """, unsafe_allow_html=True)
 
-    # KOMODITAS PANGAN
-    st.markdown("## Mengenal Komoditas Pangan")
-
-    x, y, z = st.columns(3)
-
-    with x:
-        st.image(
-            "https://images.unsplash.com/photo-1586201375761-83865001e31c",
-            use_container_width=True
-        )
-        st.markdown("Beras")
-
-    with y:
-        st.image(
-            "https://images.unsplash.com/photo-1588252303782-cb80119abd6d",
-            use_container_width=True
-        )
-        st.markdown("Cabai")
-
-    with z:
-        st.image(
-            "https://images.unsplash.com/photo-1508747703725-719777637510",
-            use_container_width=True
-        )
-        st.markdown("Bahan Pangan")
-
-    # TENTANG SIHARGA
-    st.markdown("## Tentang SIHARGA")
-
-    st.write("""
-    SIHARGA merupakan media informasi statistik yang
-    menyajikan perkembangan Indeks Harga Konsumen,
-    inflasi, deflasi, dan analisis harga di Kota Bengkulu.
-    Informasi disusun berdasarkan publikasi resmi
-    Badan Pusat Statistik.
-    """)
-
-# HALAMAN LAIN
+# ============ HALAMAN LAIN ============
 elif menu == "Data IHK":
-    st.title("📊 Data Indeks Harga Konsumen")
+    st.markdown("<h1 class='judul-halaman'>Data Indeks Harga Konsumen</h1>", unsafe_allow_html=True)
     st.info("Data IHK resmi BPS Kota Bengkulu akan ditampilkan di sini.")
 
 elif menu == "Inflasi":
-    st.title("📈 Informasi Inflasi")
+    st.markdown("<h1 class='judul-halaman'>Informasi Inflasi</h1>", unsafe_allow_html=True)
     st.info("Informasi inflasi akan ditampilkan di sini.")
 
 elif menu == "Deflasi":
-    st.title("📉 Informasi Deflasi")
+    st.markdown("<h1 class='judul-halaman'>Informasi Deflasi</h1>", unsafe_allow_html=True)
     st.info("Informasi deflasi akan ditampilkan di sini.")
 
 elif menu == "Analisis Harga":
-    st.title("🔎 Analisis Harga Komoditas")
+    st.markdown("<h1 class='judul-halaman'>Analisis Harga Komoditas</h1>", unsafe_allow_html=True)
     st.info("Analisis harga akan ditampilkan di sini.")
 
-# FOOTER
+# ============ FOOTER ============
 st.markdown("""
-<hr>
-<div style="background:#493326;padding:25px;border-radius:15px;
-text-align:center;">
-<h3 style="color:#F7F2EA;">BADAN PUSAT STATISTIK</h3>
-<p style="color:#E9DDCC;">KOTA BENGKULU</p>
-<p style="color:#E9DDCC;">
-SIHARGA | Sistem Informasi Harga dan Analisis
-</p>
+<div class="foot">
+    <div class="a">BADAN PUSAT STATISTIK KOTA BENGKULU</div>
+    <div class="b">SIHARGA | Sistem Informasi Harga dan Analisis</div>
 </div>
 """, unsafe_allow_html=True)
