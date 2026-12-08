@@ -9,9 +9,10 @@ import streamlit as st
 st.set_page_config(page_title="SiHarga | BPS Kota Bengkulu", page_icon="🌿",
                    layout="wide", initial_sidebar_state="expanded")
 
-NAVY, NAVY2, BIRU = "#0E3A78", "#081F4A", "#2F6FD6"
+# Warna identitas BPS: biru, oranye, hijau (sesuai logo)
+NAVY, NAVY2, BIRU = "#0B4DA2", "#072F66", "#2F6FD6"
 LATAR, GARIS, ABU = "#F2F6FC", "#E1E9F5", "#64748B"
-HIJAU, MERAH, ORANYE, UNGU = "#16A36A", "#E5484D", "#F59E0B", "#7C3AED"
+HIJAU, MERAH, ORANYE, UNGU = "#16A36A", "#E5484D", "#F7941D", "#7C3AED"
 
 KELOMPOK = [
     ("Makanan, Minuman dan Tembakau", "Beras, daging ayam, telur, ikan, cabai, bawang, sayuran, buah, gula, kopi, teh, rokok", "🌾"),
@@ -148,9 +149,9 @@ def _bungkus(isi):
     return _uri("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 200'>" + isi + "</svg>")
 
 
-_tren = ("<polyline points='20,150 110,128 200,138 290,96 380,106 470,64 565,34' fill='none' stroke='#F59E0B' "
+_tren = ("<polyline points='20,150 110,128 200,138 290,96 380,106 470,64 565,34' fill='none' stroke='#F7941D' "
          "stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/>"
-         "<circle cx='565' cy='34' r='7' fill='#F59E0B'/><circle cx='470' cy='64' r='5' fill='#F59E0B'/>")
+         "<circle cx='565' cy='34' r='7' fill='#F7941D'/><circle cx='470' cy='64' r='5' fill='#F7941D'/>")
 HERO_ART = _bungkus("<circle cx='500' cy='60' r='52' fill='#F8C98B' fill-opacity='.6'/>" + _gedung("#2F6FD6", .20, "#ffffff", .7) + _tren)
 SKY_W = _bungkus(_gedung("#ffffff", .10, "#ffffff", .20))
 SKY_SB = _bungkus(_gedung("#ffffff", .08, "#ffffff", .28))
@@ -171,66 +172,78 @@ def spark(vals, color=BIRU, w=110, h=38):
 
 
 # ============ CSS ============
+# Catatan: jangan beri baris kosong di dalam blok <style> ini (Streamlit akan menampilkannya sebagai teks).
 st.markdown(f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Sora:wght@500;600;700;800&display=swap');
+:root {{ --bps-biru:#0B4DA2; --bps-tua:#072F66; --bps-oranye:#F7941D; --bps-hijau:#4CAF50;
+    --pita:linear-gradient(90deg,#0B4DA2 0 50%,#F7941D 50% 75%,#4CAF50 75% 100%); }}
 html, body, .stApp {{ font-family:'Plus Jakarta Sans',sans-serif; }}
 .stApp {{ background:{LATAR}; color:{NAVY}; }}
 #MainMenu, footer, header[data-testid="stHeader"] {{ display:none !important; }}
 .block-container {{ padding:1.4rem 2.2rem 2.5rem !important; max-width:1500px; }}
 h1,h2,h3,h4 {{ font-family:'Plus Jakarta Sans',sans-serif; color:{NAVY}; }}
-
 /* SIDEBAR */
-[data-testid="stSidebar"] {{ background:linear-gradient(180deg,{NAVY} 0%,{NAVY2} 100%); min-width:270px; max-width:270px; }}
+[data-testid="stSidebar"] {{ background:linear-gradient(185deg,{NAVY} 0%,{NAVY2} 70%); min-width:270px; max-width:270px; }}
 [data-testid="stSidebar"] > div:first-child {{ padding-top:0; }}
 [data-testid="stSidebarCollapseButton"] {{ display:none; }}
-.brand {{ text-align:center; padding:26px 6px 22px; }}
-.brand img {{ height:48px; margin-bottom:8px; }}
-.brand .bps {{ font-size:8.5px; font-weight:700; color:#C9DAF5; letter-spacing:.4px; line-height:1.4; }}
-.brand .t {{ font-size:27px; font-weight:800; color:#fff; margin-top:18px; letter-spacing:1px; }}
-.brand .s {{ font-size:12px; color:#BBD3F7; font-style:italic; margin-top:2px; }}
+.brand {{ display:grid; grid-template-columns:auto 1fr; align-items:center; column-gap:10px; text-align:left; padding:24px 14px 20px; }}
+.brand > img, .brand > div:first-child:not(.bps) {{ grid-column:1; grid-row:1; height:46px; margin:0; }}
+.brand .bps {{ grid-column:2; grid-row:1; text-align:left; white-space:nowrap; }}
+.brand .bps .b1 {{ display:block; font-size:11px; font-weight:800; color:#fff; letter-spacing:.2px; line-height:1.3; }}
+.brand .bps .b2 {{ display:block; font-size:12.5px; font-style:italic; font-weight:500; color:#BBD3F7; line-height:1.4; margin-top:1px; }}
+.brand .t {{ grid-column:1 / -1; text-align:center; font-family:'Sora','Plus Jakarta Sans',sans-serif; font-size:26px; font-weight:800; color:#fff;
+    margin-top:20px; padding-top:16px; border-top:1px solid rgba(255,255,255,.18); letter-spacing:.06em; }}
+.brand .s {{ grid-column:1 / -1; text-align:center; font-size:12px; color:#BBD3F7; font-style:italic; margin-top:2px; }}
 .sb-quote {{ margin-top:34px; text-align:center; color:#BBD3F7; font-size:12px; font-style:italic; line-height:1.6;
-    padding-top:150px; background:url("{svg("<path d='M3 21V9l5-3v15M8 21V4l7 3v14M15 21V11l6 2v8M2 21h20'/>")}") center top/120px no-repeat; }}
+    padding-top:190px; background:url("{SKY_SB}") center top/100% auto no-repeat; }}
 [data-testid="stSidebar"] .stButton {{ margin-bottom:4px; }}
 [data-testid="stSidebar"] .stButton > button {{ width:100%; display:flex; align-items:center; justify-content:flex-start; gap:14px;
     padding:12px 16px; background:transparent; border:1px solid transparent; color:#DCE8F8;
-    font-size:15px; font-weight:500; border-radius:10px; box-shadow:none; }}
+    font-size:15px; font-weight:500; border-radius:12px; box-shadow:none; transition:background .15s, padding-left .15s; }}
 [data-testid="stSidebar"] .stButton > button::before {{ content:""; width:20px; height:20px; background:currentColor;
     -webkit-mask-size:contain; mask-size:contain; -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
     -webkit-mask-position:center; mask-position:center; flex-shrink:0; }}
 [data-testid="stSidebar"] .stButton > button p {{ margin:0; text-align:left; width:100%; }}
-[data-testid="stSidebar"] .stButton > button:hover {{ background:rgba(255,255,255,.10); color:#fff; border-color:transparent; }}
-[data-testid="stSidebar"] .stButton > button[kind="primary"] {{ background:#fff; color:{NAVY}; font-weight:700;
-    border:1px solid #BBD3F7; box-shadow:0 0 0 3px rgba(255,255,255,.18); }}
+[data-testid="stSidebar"] .stButton > button:hover {{ background:rgba(255,255,255,.10); color:#fff; border-color:transparent; padding-left:20px; }}
+[data-testid="stSidebar"] .stButton > button[kind="primary"] {{ background:#fff; color:{NAVY}; font-weight:700; border:none;
+    box-shadow:inset 5px 0 0 var(--bps-oranye), 0 6px 16px rgba(0,0,0,.18); }}
 {ikon_css}
 /* HERO */
-.hero {{ border-radius:18px; padding:36px 42px; margin-bottom:18px; border:1px solid {GARIS}; min-height:220px;
-    background:{art_layer}linear-gradient(90deg,#EAF2FD 0%,#EAF2FD 40%,rgba(255,236,214,.75) 100%){foto}; position:relative; overflow:hidden; box-shadow:0 14px 34px rgba(14,58,120,.10); }}
-.hero .a {{ font-size:26px; font-weight:800; font-style:italic; color:{NAVY}; }}
-.hero .b {{ font-size:64px; font-weight:800; font-style:italic; color:{NAVY}; line-height:1.05; letter-spacing:1px; }}
-.hero .d {{ font-size:14.5px; color:#2A4A7C; margin-top:14px; max-width:520px; line-height:1.7; }}
-.st-key-mulai {{ margin-top:-62px; position:relative; z-index:3; padding-left:42px; }}
-.st-key-mulai .stButton > button {{ width:auto; background:{NAVY}; color:#fff; border:none; border-radius:10px;
-    padding:12px 26px; font-weight:700; }}
-.st-key-mulai .stButton > button:hover {{ background:{BIRU}; color:#fff; }}
-.st-key-mulai {{ margin-bottom:30px; }}
-.phead {{ border-radius:18px; padding:30px 36px; margin-bottom:18px; background:linear-gradient(90deg,#EAF2FD,#F7EDE1); border:1px solid {GARIS}; }}
-.phead h1 {{ font-size:32px; font-weight:800; font-style:italic; margin:0 0 6px; }}
-.phead p {{ margin:0; color:#2A4A7C; font-size:14.5px; max-width:620px; line-height:1.7; }}
-
+.hero {{ border-radius:18px; padding:44px 48px 48px; margin-bottom:18px; border:none; min-height:250px; position:relative; overflow:hidden;
+    background:{art_layer}radial-gradient(circle at 88% 12%,rgba(247,148,29,.25),transparent 38%),linear-gradient(90deg,#E6F0FC 0%,#EEF5FD 45%,rgba(255,240,220,.78) 100%){foto};
+    box-shadow:0 18px 40px rgba(11,77,162,.12); }}
+.hero .a {{ font-family:'Sora',sans-serif; font-size:20px; font-weight:600; color:var(--bps-biru); }}
+.hero .b {{ font-family:'Sora',sans-serif; font-size:68px; font-weight:800; color:{NAVY}; line-height:1.05; letter-spacing:-.03em; }}
+.hero .d {{ font-size:15.5px; color:#1F3F73; margin-top:14px; max-width:540px; line-height:1.7; }}
+.st-key-mulai {{ margin-top:-70px; position:relative; z-index:3; padding-left:48px; margin-bottom:30px; }}
+.st-key-mulai .stButton > button {{ width:auto; background:var(--bps-oranye); color:#2B1A00; border:none; border-radius:12px;
+    padding:13px 28px; font-weight:800; box-shadow:0 8px 20px rgba(247,148,29,.35); }}
+.st-key-mulai .stButton > button:hover {{ background:#FFA73D; color:#2B1A00; }}
+/* PITA TIGA WARNA BPS */
+.stApp::before {{ content:""; position:fixed; inset:0 0 auto 0; height:5px; background:var(--pita); z-index:9999; }}
+.hero::after, .phead::after, .rl::after, .gb::after {{ content:""; position:absolute; left:0; right:0; bottom:0; height:6px; background:var(--pita); }}
+.ft::before {{ content:""; display:block; width:96px; height:4px; margin:0 auto 14px; border-radius:4px; background:var(--pita); }}
 /* KARTU */
-[data-testid="stVerticalBlockBorderWrapper"] {{ background:#fff; border:1px solid {GARIS} !important; border-radius:16px;
-    box-shadow:0 4px 14px rgba(14,58,120,.06); }}
-.jdl {{ font-size:17px; font-weight:700; color:{NAVY}; margin:0 0 6px; display:flex; align-items:center; gap:10px; }}
+[data-testid="stVerticalBlockBorderWrapper"] {{ background:#fff; border:1px solid {GARIS} !important; border-radius:18px;
+    box-shadow:0 8px 24px rgba(11,77,162,.07); }}
+.jdl {{ font-family:'Sora','Plus Jakarta Sans',sans-serif; font-size:17px; font-weight:700; color:{NAVY}; margin:0 0 10px; padding-bottom:8px;
+    border-bottom:2px solid #EEF3FA; display:flex; align-items:center; gap:10px; }}
 .jdl .i {{ color:{NAVY}; }}
 .kpi {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; margin-bottom:18px; }}
-.kpi .k {{ border-radius:16px; padding:20px 22px; display:flex; gap:16px; align-items:center; border:1px solid var(--bd); background:var(--bg); }}
-.kpi .ic {{ width:54px; height:54px; border-radius:50%; background:{NAVY}; color:#fff; display:flex; align-items:center;
-    justify-content:center; font-size:23px; flex-shrink:0; }}
+.kpi .k {{ border-radius:18px; padding:20px 22px; display:flex; gap:16px; align-items:center; border:1px solid var(--bd); background:var(--bg);
+    border-top:5px solid var(--bps-biru); box-shadow:0 10px 26px rgba(11,77,162,.09); }}
+.kpi .k:nth-child(2) {{ border-top-color:var(--bps-oranye); }}
+.kpi .k:nth-child(3) {{ border-top-color:var(--bps-hijau); }}
+.kpi .ic {{ width:54px; height:54px; border-radius:50%; background:linear-gradient(140deg,var(--bps-biru),var(--bps-tua)); color:#fff; display:flex;
+    align-items:center; justify-content:center; font-size:23px; flex-shrink:0; box-shadow:0 6px 14px rgba(11,77,162,.3); }}
+.kpi .k:nth-child(2) .ic {{ background:linear-gradient(140deg,#FFB44D,var(--bps-oranye)); }}
+.kpi .k:nth-child(3) .ic {{ background:linear-gradient(140deg,#7BCB7F,var(--bps-hijau)); }}
 .kpi .l {{ font-size:14px; font-weight:700; color:{NAVY}; }}
-.kpi .v {{ font-size:32px; font-weight:800; color:{NAVY}; line-height:1.15; }}
+.kpi .v {{ font-family:'Sora',sans-serif; font-size:34px; font-weight:800; color:{NAVY}; line-height:1.15; }}
 .kpi .s {{ font-size:12.5px; color:#4B648C; }}
 .kpi .d {{ font-size:12px; font-weight:700; margin-left:6px; }}
+.kpi .sp {{ margin-left:auto; }}
 .info {{ display:flex; gap:16px; align-items:center; }}
 .info .im {{ width:96px; height:84px; border-radius:12px; background:linear-gradient(135deg,#DCE9FB,#F7E3C8);
     display:flex; align-items:center; justify-content:center; font-size:38px; flex-shrink:0; }}
@@ -241,23 +254,29 @@ h1,h2,h3,h4 {{ font-family:'Plus Jakarta Sans',sans-serif; color:{NAVY}; }}
 .row:last-child {{ border-bottom:none; }}
 .row .p {{ width:32px; height:32px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:var(--bg); }}
 .grid {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }}
-.card {{ background:#fff; border:1px solid {GARIS}; border-radius:16px; padding:20px; box-shadow:0 4px 14px rgba(14,58,120,.05); }}
+.card {{ background:#fff; border:1px solid {GARIS}; border-top:4px solid var(--bg); border-radius:18px; padding:20px; box-shadow:0 4px 14px rgba(11,77,162,.05); transition:box-shadow .2s; }}
+.card:hover {{ box-shadow:0 8px 20px rgba(11,77,162,.10); }}
 .card .ic {{ width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center;
     font-size:23px; background:var(--bg); margin-bottom:12px; }}
 .card h4 {{ font-size:15px; font-weight:700; margin:0 0 6px; line-height:1.4; }}
 .card p {{ font-size:13px; color:{ABU}; line-height:1.65; margin:0; }}
-.stButton > button {{ border-radius:10px; font-weight:600; }}
-[data-testid="stDataFrame"] {{ border:1px solid {GARIS}; border-radius:12px; overflow:hidden; }}
+.stButton > button, .stDownloadButton > button {{ border-radius:10px; font-weight:700; }}
+.stDownloadButton > button {{ background:var(--bps-biru); color:#fff; border:none; }}
+.stDownloadButton > button:hover {{ background:var(--bps-tua); color:#fff; }}
+[data-testid="stDataFrame"] {{ border:1px solid {GARIS}; border-radius:14px; overflow:hidden; box-shadow:0 4px 14px rgba(11,77,162,.06); }}
+[data-baseweb="select"] > div, .stTextInput input, .stNumberInput input {{ border-radius:10px !important; }}
 .st2 {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:16px; margin-bottom:18px; }}
-.st2 .k {{ border-radius:16px; padding:22px 26px; border:1px solid var(--bd); background:var(--bg); border-left:6px solid var(--w); }}
+.st2 .k {{ border-radius:18px; padding:22px 26px; border:1px solid var(--bd); background:var(--bg); border-left:6px solid var(--w); box-shadow:0 10px 26px rgba(11,77,162,.08); }}
 .st2 .l {{ font-size:14px; font-weight:700; color:{NAVY}; }}
-.st2 .v {{ font-size:44px; font-weight:800; line-height:1.15; margin:4px 0 8px; color:var(--w); }}
+.st2 .v {{ font-family:'Sora',sans-serif; font-size:44px; font-weight:800; line-height:1.15; margin:4px 0 8px; color:var(--w); }}
 .st2 .b {{ display:inline-block; font-size:12.5px; font-weight:700; padding:4px 14px; border-radius:20px; color:#fff; background:var(--w); }}
 .st2 .s {{ font-size:12.5px; color:#4B648C; margin-top:10px; }}
 .mini {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:18px; }}
-.mini .m {{ background:#fff; border:1px solid {GARIS}; border-radius:14px; padding:16px 18px; }}
+.mini .m {{ background:#fff; border:1px solid {GARIS}; border-left:4px solid var(--bps-biru); border-radius:14px; padding:16px 18px; }}
+.mini .m:nth-child(2) {{ border-left-color:var(--bps-oranye); }}
+.mini .m:nth-child(3) {{ border-left-color:var(--bps-hijau); }}
 .mini .m span {{ font-size:12.5px; color:{ABU}; font-weight:600; }}
-.mini .m b {{ display:block; font-size:22px; color:{NAVY}; margin-top:2px; }}
+.mini .m b {{ display:block; font-family:'Sora',sans-serif; font-size:22px; color:{NAVY}; margin-top:2px; }}
 .an {{ display:flex; gap:14px; align-items:flex-start; padding:12px 0; border-bottom:1px solid #EEF3FA; font-size:14px; line-height:1.7; color:#1E3A66; }}
 .an:last-child {{ border-bottom:none; }}
 .an .p {{ width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:#E7F0FE; flex-shrink:0; font-size:17px; }}
@@ -266,45 +285,44 @@ h1,h2,h3,h4 {{ font-family:'Plus Jakarta Sans',sans-serif; color:{NAVY}; }}
 .plg {{ display:flex; gap:18px; font-size:12.5px; color:{ABU}; flex-wrap:wrap; }}
 .plg i {{ display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; }}
 .fl {{ position:absolute; right:40px; top:34px; width:235px; background:#fff; border-radius:16px; padding:16px 20px;
-    box-shadow:0 18px 42px rgba(14,58,120,.20); border:1px solid {GARIS}; }}
-.fl .a1 {{ font-size:12.5px; font-weight:600; color:{ABU}; }} .fl .a2 {{ font-size:30px; font-weight:800; color:{NAVY}; line-height:1.2; }}
+    box-shadow:0 18px 42px rgba(11,77,162,.20); border:1px solid {GARIS}; border-top:4px solid var(--bps-oranye); }}
+.fl .a1 {{ font-size:12.5px; font-weight:600; color:{ABU}; }} .fl .a2 {{ font-family:'Sora',sans-serif; font-size:30px; font-weight:800; color:{NAVY}; line-height:1.2; }}
 .fl .a3 {{ font-size:12px; color:{ABU}; margin-top:4px; }}
 @media (max-width:1100px) {{ .fl {{ display:none; }} }}
-.kpi .k {{ box-shadow:0 8px 22px rgba(14,58,120,.08); transition:transform .2s, box-shadow .2s; }}
-.kpi .k:hover {{ transform:translateY(-3px); box-shadow:0 14px 30px rgba(14,58,120,.14); }}
-.kpi .sp {{ margin-left:auto; }}
-[data-testid="stVerticalBlockBorderWrapper"] {{ box-shadow:0 8px 24px rgba(14,58,120,.07); }}
-.card {{ transition:transform .2s, box-shadow .2s; border-top:4px solid var(--bg); }}
-.card:hover {{ transform:translateY(-4px); box-shadow:0 14px 30px rgba(14,58,120,.13); }}
-.phead {{ display:flex; align-items:center; gap:22px; border:none; color:#fff; padding:34px 40px; position:relative; overflow:hidden;
-    background:url("{SKY_W}") right bottom/50% auto no-repeat, linear-gradient(100deg,{NAVY2},{NAVY} 55%,{BIRU});
-    box-shadow:0 14px 34px rgba(14,58,120,.22); }}
-.phead .ti {{ width:68px; height:68px; border-radius:18px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.3);
+.phead {{ display:flex; align-items:center; gap:22px; border:none; color:#fff; padding:34px 40px 38px; border-radius:18px; margin-bottom:18px; position:relative; overflow:hidden;
+    background:url("{SKY_W}") right bottom/50% auto no-repeat, radial-gradient(circle at 92% 0%,rgba(247,148,29,.30),transparent 40%), linear-gradient(110deg,{NAVY2},{NAVY} 60%,{BIRU});
+    box-shadow:0 14px 34px rgba(11,77,162,.22); }}
+.phead .ti {{ width:68px; height:68px; border-radius:16px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.3);
     display:flex; align-items:center; justify-content:center; font-size:32px; flex-shrink:0; }}
-.phead h1 {{ color:#fff; font-size:32px; font-weight:800; font-style:italic; margin:0 0 6px; }}
+.phead h1 {{ font-family:'Sora',sans-serif; color:#fff; font-size:30px; font-weight:700; margin:0 0 6px; }}
 .phead p {{ color:#C9DAF5; margin:0; font-size:14.5px; max-width:620px; line-height:1.7; }}
-.phead .cr {{ font-size:12.5px; color:#9DBDEB; margin-bottom:4px; }}
-.sb-quote {{ padding-top:190px; background:url("{SKY_SB}") center top/100% auto no-repeat; }}
-.gb {{ display:flex; gap:20px; align-items:center; padding:28px 32px; border-radius:18px; color:#fff; margin:16px 0; position:relative; overflow:hidden;
-    background:url("{SKY_W}") right bottom/45% auto no-repeat, linear-gradient(110deg,var(--w),{NAVY}); box-shadow:0 14px 34px rgba(14,58,120,.2); }}
+.phead .cr {{ font-size:12.5px; color:#BCD3F3; margin-bottom:4px; }}
+.gb {{ display:flex; gap:20px; align-items:center; padding:28px 32px 34px; border-radius:18px; color:#fff; margin:16px 0; position:relative; overflow:hidden;
+    background:url("{SKY_W}") right bottom/45% auto no-repeat, linear-gradient(110deg,var(--w),{NAVY}); box-shadow:0 14px 34px rgba(11,77,162,.2); }}
 .gb .gi {{ width:72px; height:72px; border-radius:18px; background:rgba(255,255,255,.2); display:flex; align-items:center;
     justify-content:center; font-size:36px; flex-shrink:0; }}
-.gb .gn {{ font-size:13px; color:rgba(255,255,255,.8); }} .gb h2 {{ color:#fff; font-size:24px; font-weight:800; margin:2px 0 0; }}
+.gb .gn {{ font-size:13px; color:rgba(255,255,255,.8); }} .gb h2 {{ font-family:'Sora',sans-serif; color:#fff; font-size:24px; font-weight:800; margin:2px 0 0; }}
 .chips {{ display:flex; flex-wrap:wrap; gap:10px; padding:6px 0 4px; }}
 .chip {{ padding:8px 16px; border-radius:20px; background:var(--bg); color:{NAVY}; font-weight:600; font-size:13.5px; border:1px solid var(--w); }}
 .ft {{ text-align:center; color:{ABU}; font-size:12.5px; margin-top:36px; padding-top:18px; border-top:1px solid {GARIS}; }}
-.rl {{ border-radius:18px; padding:30px 36px; color:#fff; margin:16px 0; position:relative; overflow:hidden;
-    background:url("{SKY_W}") right bottom/45% auto no-repeat, linear-gradient(110deg,{NAVY2},{BIRU}); box-shadow:0 14px 34px rgba(14,58,120,.22); }}
-.rl .t1 {{ font-size:12.5px; font-weight:700; color:#BBD3F7; }}
-.rl h2 {{ color:#fff; font-size:25px; font-weight:800; margin:8px 0; max-width:720px; line-height:1.35; }}
+.rl {{ border-radius:18px; padding:34px 40px 38px; color:#fff; margin:16px 0; position:relative; overflow:hidden;
+    background:url("{SKY_W}") right bottom/45% auto no-repeat, radial-gradient(circle at 90% 0%,rgba(247,148,29,.32),transparent 42%), linear-gradient(110deg,{NAVY2},{NAVY});
+    box-shadow:0 14px 34px rgba(11,77,162,.22); }}
+.rl .t1 {{ font-size:12.5px; font-weight:700; color:#FFD7A0; }}
+.rl h2 {{ font-family:'Sora',sans-serif; color:#fff; font-size:25px; font-weight:700; margin:8px 0; max-width:720px; line-height:1.35; }}
 .rl .t3 {{ font-size:13.5px; color:#DCE8F8; }}
 .arcg {{ display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:14px; }}
 .arcg .a {{ background:#fff; border:1px solid {GARIS}; border-left:5px solid var(--w); border-radius:14px; padding:16px 18px;
-    box-shadow:0 6px 18px rgba(14,58,120,.06); }}
+    box-shadow:0 6px 18px rgba(11,77,162,.06); }}
 .arcg .a .bl {{ font-weight:800; color:{NAVY}; font-size:16px; display:flex; justify-content:space-between; align-items:center; }}
 .arcg .a .bg {{ font-size:11px; font-weight:700; color:#fff; background:var(--w); padding:2px 10px; border-radius:20px; }}
 .arcg .a .ln {{ font-size:12.5px; color:{ABU}; margin-top:7px; display:flex; justify-content:space-between; }}
 .arcg .a .ln b {{ color:{NAVY}; }}
+:focus-visible {{ outline:3px solid var(--bps-oranye) !important; outline-offset:2px; }}
+@media (prefers-reduced-motion: reduce) {{ * {{ transition:none !important; animation:none !important; }} }}
+@media (max-width:760px) {{ .block-container {{ padding:1rem 1rem 2rem !important; }}
+    .hero {{ padding:28px 22px 34px; }} .hero .b {{ font-size:44px; }} .st-key-mulai {{ padding-left:22px; }}
+    .phead, .rl, .gb {{ padding:24px 22px 30px; }} }}
 </style>
 """, unsafe_allow_html=True)
 
@@ -320,7 +338,7 @@ def pindah(t):
 with st.sidebar:
     logo = f'<img src="{LOGO_BPS or LOGO}">' if (LOGO_BPS or LOGO) else '<div style="font-size:40px">🌿</div>'
     st.markdown(html(f"""<div class="brand">{logo}
-        <div class="bps">BADAN PUSAT STATISTIK<br>KOTA BENGKULU</div>
+        <div class="bps"><span class="b1">BADAN PUSAT STATISTIK</span><span class="b2">Kota Bengkulu</span></div>
         <div class="t">SIHARGA</div><div class="s">Sistem Informasi Harga</div></div>"""), unsafe_allow_html=True)
     for i, nama in enumerate(NAMA):
         st.button(nama, key=f"nav{i}", on_click=pindah, args=(nama,),
