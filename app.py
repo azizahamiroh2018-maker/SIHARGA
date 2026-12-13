@@ -7,7 +7,7 @@ import altair as alt
 
 
 # =========================================================
-# 1. PENGATURAN HALAMAN
+# 1. PENGATURAN APLIKASI
 # =========================================================
 st.set_page_config(
     page_title="SIHARGA | BPS Kota Bengkulu",
@@ -16,15 +16,45 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# =========================================================
-# 2. WARNA DAN DESAIN
-# =========================================================
-BROWN = "#493326"
-BROWN_LIGHT = "#795B45"
-GREEN = "#6F8061"
-RED = "#B86B55"
-BG = "#F7F2EA"
+NAVY = "#102746"
+NAVY2 = "#173B63"
+BLUE = "#2878B8"
+LIGHT_BLUE = "#DCEBFA"
+BG = "#F3F6FA"
+WHITE = "#FFFFFF"
+TEXT = "#23364D"
+GREY = "#718096"
+GREEN = "#25845C"
+RED = "#C65353"
+BORDER = "#DFE7F0"
 
+MONTHS = [
+    "Januari", "Februari", "Maret", "April",
+    "Mei", "Juni", "Juli", "Agustus",
+    "September", "Oktober", "November", "Desember"
+]
+
+REQUIRED = [
+    "Tahun", "Bulan", "Kode Kota", "Nama Kota",
+    "Kode Komoditas", "Nama Komoditas", "Flag",
+    "NK", "IHK", "Inflasi MtM", "Inflasi YtD",
+    "Inflasi YoY", "Andil MtM", "Andil YtD", "Andil YoY"
+]
+
+NUMERIC = [
+    "Tahun", "Bulan", "Flag", "NK", "IHK",
+    "Inflasi MtM", "Inflasi YtD", "Inflasi YoY",
+    "Andil MtM", "Andil YtD", "Andil YoY"
+]
+
+RATE_COLS = [
+    "Inflasi MtM", "Inflasi YtD", "Inflasi YoY"
+]
+
+
+# =========================================================
+# 2. DESAIN NAVY PROFESSIONAL
+# =========================================================
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -34,151 +64,151 @@ html, body, [class*="css"] {
 }
 
 .stApp {
-    background: #F7F2EA;
-    color: #493326;
+    background: #F3F6FA;
+    color: #23364D;
 }
 
 .block-container {
     padding-top: 1.5rem;
     max-width: 1500px;
+    padding-bottom: 3rem;
 }
 
 [data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #493326, #76563F);
+    background: linear-gradient(180deg, #102746 0%, #173B63 100%);
 }
 
 [data-testid="stSidebar"] * {
-    color: #FFF9F1;
+    color: #FFFFFF;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    padding: 7px 2px;
+}
+
+[data-testid="stSidebar"] hr {
+    border-color: #49617D;
 }
 
 .hero {
-    background: linear-gradient(110deg, #493326, #8A674C);
-    padding: 30px 34px;
+    background: linear-gradient(115deg, #102746 0%, #1D4E7A 100%);
+    padding: 32px;
     border-radius: 18px;
-    color: #FFF9F1;
-    margin-bottom: 20px;
-    box-shadow: 0 8px 22px #49332618;
+    color: #FFFFFF;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 25px #10274620;
 }
 
 .hero h1 {
-    color: #FFF9F1;
+    color: #FFFFFF;
     font-size: 38px;
+    font-weight: 800;
     margin: 0;
 }
 
 .hero p {
-    color: #F0E4D5;
-    margin-top: 8px;
+    color: #DCEBFA;
+    margin-top: 9px;
+    margin-bottom: 0;
 }
 
-.section {
-    font-size: 19px;
+.hero-label {
+    color: #A9D3FA;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.section-title {
+    font-size: 20px;
     font-weight: 800;
-    color: #493326;
-    margin: 15px 0;
+    color: #102746;
+    margin: 20px 0 12px 0;
 }
 
 div[data-testid="stMetric"] {
     background: #FFFFFF;
-    border: 1px solid #E5D7C5;
-    padding: 14px;
+    border: 1px solid #DFE7F0;
+    padding: 16px;
     border-radius: 14px;
+    box-shadow: 0 4px 14px #10274608;
 }
 
 div[data-testid="stMetric"] label {
-    color: #76685B;
+    color: #718096;
+    font-weight: 600;
 }
 
 div[data-testid="stMetric"] [data-testid="stMetricValue"] {
-    color: #493326;
+    color: #102746;
+    font-weight: 800;
 }
 
 .stButton button,
 .stDownloadButton button {
     border-radius: 9px;
     font-weight: 700;
-    border: 1px solid #795B45;
-    color: #493326;
-    background: #F1E7DA;
+    border: 1px solid #173B63;
+    color: #FFFFFF;
+    background: #173B63;
+    min-height: 42px;
 }
 
 .stButton button:hover,
 .stDownloadButton button:hover {
-    border-color: #493326;
+    border-color: #2878B8;
+    background: #2878B8;
     color: #FFFFFF;
-    background: #795B45;
 }
 
 [data-testid="stFileUploader"] {
     background: #FFFFFF;
-    border: 1px dashed #CDBBA6;
+    border: 1px dashed #9CB7D3;
     border-radius: 14px;
-    padding: 12px;
+    padding: 14px;
+}
+
+[data-testid="stDataFrame"] {
+    border: 1px solid #DFE7F0;
+    border-radius: 12px;
+}
+
+input, textarea {
+    border-radius: 8px !important;
+}
+
+div[data-baseweb="select"] {
+    border-radius: 8px;
+}
+
+.info-panel {
+    background: #FFFFFF;
+    border: 1px solid #DFE7F0;
+    border-left: 4px solid #2878B8;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+}
+
+.footer {
+    text-align: center;
+    color: #718096;
+    font-size: 12px;
+    padding: 30px 0 10px;
 }
 </style>
 """, unsafe_allow_html=True)
 
 
 # =========================================================
-# 3. KONFIGURASI KOLOM DATA
-# =========================================================
-REQUIRED = [
-    "Tahun",
-    "Bulan",
-    "Kode Kota",
-    "Nama Kota",
-    "Kode Komoditas",
-    "Nama Komoditas",
-    "Flag",
-    "NK",
-    "IHK",
-    "Inflasi MtM",
-    "Inflasi YtD",
-    "Inflasi YoY",
-    "Andil MtM",
-    "Andil YtD",
-    "Andil YoY"
-]
-
-NUMERIC = [
-    "Tahun",
-    "Bulan",
-    "Flag",
-    "NK",
-    "IHK",
-    "Inflasi MtM",
-    "Inflasi YtD",
-    "Inflasi YoY",
-    "Andil MtM",
-    "Andil YtD",
-    "Andil YoY"
-]
-
-RATE_COLS = [
-    "Inflasi MtM",
-    "Inflasi YtD",
-    "Inflasi YoY"
-]
-
-MONTHS = [
-    "Januari", "Februari", "Maret", "April",
-    "Mei", "Juni", "Juli", "Agustus",
-    "September", "Oktober", "November", "Desember"
-]
-
-
-# =========================================================
-# 4. FUNGSI PEMBANTU
+# 3. FUNGSI PENGOLAHAN DATA
 # =========================================================
 def norm_col(value):
     return re.sub(r"\s+", " ", str(value).strip()).lower()
 
 
 def to_number(value):
-    """
-    Mengubah angka yang mungkin menggunakan koma atau titik
-    menjadi angka numerik.
-    """
     if pd.isna(value):
         return float("nan")
 
@@ -192,7 +222,6 @@ def to_number(value):
 
     text = text.replace("%", "").replace(" ", "")
 
-    # Jika ada titik dan koma, tentukan pemisah desimal
     if "," in text and "." in text:
         if text.rfind(",") > text.rfind("."):
             text = text.replace(".", "")
@@ -200,7 +229,6 @@ def to_number(value):
         else:
             text = text.replace(",", "")
 
-    # Jika hanya koma, anggap koma sebagai desimal
     elif "," in text:
         text = text.replace(",", ".")
 
@@ -210,42 +238,23 @@ def to_number(value):
         return float("nan")
 
 
-def clean_numeric_columns(data):
+def clean_numeric(data):
     data = data.copy()
 
     for col in NUMERIC:
         if col in data.columns:
             data[col] = data[col].apply(to_number)
 
-    if "Tahun" in data.columns:
-        data["Tahun"] = pd.to_numeric(
-            data["Tahun"], errors="coerce"
-        )
-
-    if "Bulan" in data.columns:
-        data["Bulan"] = pd.to_numeric(
-            data["Bulan"], errors="coerce"
-        )
-
-    if "Flag" in data.columns:
-        data["Flag"] = pd.to_numeric(
-            data["Flag"], errors="coerce"
-        )
-
     return data
 
 
 def prepare_data(data):
-    """
-    Memastikan kolom angka dan tanggal memiliki tipe data
-    yang benar sebelum dipakai oleh halaman SIHARGA.
-    """
-    if data.empty:
-        return data.copy()
-
     data = data.copy()
 
-    data = clean_numeric_columns(data)
+    if data.empty:
+        return data
+
+    data = clean_numeric(data)
 
     if "Periode" in data.columns:
         data["Periode"] = pd.to_datetime(
@@ -275,15 +284,15 @@ def prepare_data(data):
             errors="coerce"
         )
 
-        data["Periode Label"] = data["Periode"].dt.strftime(
-            "%B %Y"
+        data["Periode Label"] = (
+            data["Periode"].dt.strftime("%B %Y")
         )
 
     return data
 
 
 # =========================================================
-# 5. MEMBACA FILE EXCEL
+# 4. MEMBACA EXCEL BPS
 # =========================================================
 def parse_workbook(file):
     book = pd.ExcelFile(file)
@@ -300,7 +309,6 @@ def parse_workbook(file):
 
         header_row = None
 
-        # Mencari baris judul kolom
         for i in range(min(40, len(raw))):
             values = [
                 norm_col(x)
@@ -317,29 +325,29 @@ def parse_workbook(file):
 
         if header_row is None:
             errors.append(
-                f"Sheet {sheet}: judul kolom tidak ditemukan."
+                f"Sheet {sheet}: header tidak ditemukan."
             )
             continue
 
-        data = pd.read_excel(
+        df = pd.read_excel(
             book,
             sheet_name=sheet,
             header=header_row
         )
 
-        data.columns = [
+        df.columns = [
             str(c).strip()
-            for c in data.columns
+            for c in df.columns
         ]
 
         lookup = {
             norm_col(c): c
-            for c in data.columns
+            for c in df.columns
         }
 
         missing = [
-            col for col in REQUIRED
-            if norm_col(col) not in lookup
+            c for c in REQUIRED
+            if norm_col(c) not in lookup
         ]
 
         if missing:
@@ -349,13 +357,13 @@ def parse_workbook(file):
             )
             continue
 
-        data = data[
-            [lookup[norm_col(col)] for col in REQUIRED]
+        df = df[
+            [lookup[norm_col(c)] for c in REQUIRED]
         ].copy()
 
-        data.columns = REQUIRED
+        df.columns = REQUIRED
 
-        data = data.dropna(
+        df = df.dropna(
             subset=[
                 "Tahun",
                 "Bulan",
@@ -363,81 +371,75 @@ def parse_workbook(file):
             ]
         )
 
-        data = clean_numeric_columns(data)
+        df = clean_numeric(df)
 
-        data["Nama Kota"] = (
-            data["Nama Kota"]
+        df = df.dropna(
+            subset=["Tahun", "Bulan"]
+        )
+
+        df = df[
+            df["Bulan"].between(1, 12)
+        ]
+
+        df["Nama Kota"] = (
+            df["Nama Kota"]
             .astype(str)
             .str.strip()
         )
 
-        data["Nama Komoditas"] = (
-            data["Nama Komoditas"]
+        df["Nama Komoditas"] = (
+            df["Nama Komoditas"]
             .astype(str)
             .str.strip()
         )
 
-        data["Kode Komoditas"] = (
-            data["Kode Komoditas"]
+        df["Kode Komoditas"] = (
+            df["Kode Komoditas"]
             .astype(str)
             .str.replace(r"\.0$", "", regex=True)
             .str.strip()
         )
 
-        data = data.dropna(
-            subset=["Tahun", "Bulan"]
-        )
-
-        data = data[
-            data["Bulan"].between(1, 12)
-        ]
-
-        data["Periode"] = pd.to_datetime(
+        df["Periode"] = pd.to_datetime(
             dict(
-                year=data["Tahun"].astype(int),
-                month=data["Bulan"].astype(int),
+                year=df["Tahun"].astype(int),
+                month=df["Bulan"].astype(int),
                 day=1
             ),
             errors="coerce"
         )
 
-        data = data.dropna(
+        df = df.dropna(
             subset=["Periode"]
         )
 
-        data["Periode Label"] = (
-            data["Periode"].dt.strftime("%B %Y")
+        df["Periode Label"] = (
+            df["Periode"].dt.strftime("%B %Y")
         )
 
-        frames.append(data)
+        frames.append(df)
 
     if not frames:
         raise ValueError(
-            "Tidak ditemukan tabel dengan format Excel BPS yang sesuai. "
+            "Tidak ditemukan tabel Excel BPS yang sesuai. "
             + " ".join(errors)
         )
 
-    result = pd.concat(
+    return pd.concat(
         frames,
         ignore_index=True
-    )
-
-    result = prepare_data(result)
-
-    return result, errors
+    ), errors
 
 
 # =========================================================
-# 6. FUNGSI FORMAT ANGKA DAN PERIODE
+# 5. FUNGSI FORMAT
 # =========================================================
 def fmt_num(value, digits=2):
     if pd.isna(value):
         return "—"
 
-    value = float(value)
-
     return (
-        f"{value:,.{digits}f}"
+        f"{float(value):,.{digits}f}"
         .replace(",", "_")
         .replace(".", ",")
         .replace("_", ".")
@@ -448,38 +450,23 @@ def fmt_pct(value):
     if pd.isna(value):
         return "—"
 
-    return fmt_num(value, 2) + "%"
-
-
-def status_rate(value):
-    if pd.isna(value):
-        return "Tidak tersedia"
-
-    if value > 0:
-        return "Inflasi"
-
-    if value < 0:
-        return "Deflasi"
-
-    return "Stabil"
+    return fmt_num(value) + "%"
 
 
 def period_name(row):
-    if row is None:
+    if row is None or pd.isna(row["Periode"]):
         return "Periode tidak diketahui"
 
     month = int(row["Bulan"])
     year = int(row["Tahun"])
 
-    if month < 1 or month > 12:
+    if not 1 <= month <= 12:
         return "Periode tidak diketahui"
 
     return f"{MONTHS[month - 1]} {year}"
 
 
 def get_general(data):
-    data = prepare_data(data)
-
     general = data[
         data["Flag"] == 0
     ].copy()
@@ -489,9 +476,7 @@ def get_general(data):
             data["Kode Komoditas"].astype(str) == "0"
         ].copy()
 
-    return general.sort_values(
-        "Periode"
-    )
+    return general.sort_values("Periode")
 
 
 def get_latest(data):
@@ -503,107 +488,95 @@ def get_latest(data):
     return general.iloc[-1]
 
 
-# =========================================================
-# 7. ANALISIS OTOMATIS
-# =========================================================
-def analysis_text(data, selected_period=None):
+def analysis_text(data, chosen=None):
     general = get_general(data)
 
     if general.empty:
         return [
-            "Data IHK Umum tidak ditemukan. Periksa kembali data Excel."
+            "Data IHK Umum tidak ditemukan."
         ]
 
-    if selected_period is None:
+    if chosen is None:
         row = general.iloc[-1]
     else:
-        selected_period = pd.to_datetime(
-            selected_period,
-            errors="coerce"
-        )
-
         found = general[
-            general["Periode"] == selected_period
+            general["Periode"] == pd.to_datetime(chosen)
         ]
 
         if found.empty:
             return [
-                "Data umum untuk periode yang dipilih tidak tersedia."
+                "Data umum pada periode tersebut tidak tersedia."
             ]
 
         row = found.iloc[-1]
 
     month = period_name(row)
-    statements = []
+    result = []
 
-    comparisons = [
-        ("Inflasi MtM", "bulanan (MtM)", "bulan sebelumnya"),
-        ("Inflasi YtD", "tahun kalender (YtD)", "Desember tahun sebelumnya"),
-        ("Inflasi YoY", "tahunan (YoY)", "bulan yang sama tahun sebelumnya")
-    ]
-
-    for col, label, comparison in comparisons:
+    for col, label in [
+        ("Inflasi MtM", "bulanan"),
+        ("Inflasi YtD", "tahun kalender"),
+        ("Inflasi YoY", "tahunan")
+    ]:
         value = to_number(row[col])
 
         if pd.isna(value):
-            statements.append(
-                f"Data {label} untuk {month} belum tersedia."
+            result.append(
+                f"Data inflasi {label} {month} belum tersedia."
             )
         elif value > 0:
-            statements.append(
-                f"Pada {month}, Kota Bengkulu mengalami inflasi "
-                f"{label} sebesar {fmt_pct(value)} dibanding {comparison}."
+            result.append(
+                f"Pada {month}, terjadi inflasi {label} "
+                f"sebesar {fmt_pct(value)}."
             )
         elif value < 0:
-            statements.append(
-                f"Pada {month}, Kota Bengkulu mengalami deflasi "
-                f"{label} sebesar {fmt_pct(abs(value))} dibanding {comparison}."
+            result.append(
+                f"Pada {month}, terjadi deflasi {label} "
+                f"sebesar {fmt_pct(abs(value))}."
             )
         else:
-            statements.append(
-                f"Pada {month}, perkembangan harga {label} tercatat stabil."
+            result.append(
+                f"Pada {month}, perubahan harga {label} stabil."
             )
 
-    return statements
+    return result
 
 
 # =========================================================
-# 8. FUNGSI EKSPOR EXCEL
+# 6. EKSPOR EXCEL
 # =========================================================
-def dataframe_to_excel(data, sheet_name="Data SIHARGA"):
+def dataframe_to_excel(df, sheet_name="Data SIHARGA"):
     output = BytesIO()
-
-    export_data = data.copy()
 
     with pd.ExcelWriter(
         output,
         engine="openpyxl"
     ) as writer:
 
-        export_data.to_excel(
+        df.to_excel(
             writer,
             index=False,
             sheet_name=sheet_name
         )
 
-        worksheet = writer.sheets[sheet_name]
+        ws = writer.sheets[sheet_name]
 
-        worksheet.freeze_panes = "A2"
-        worksheet.auto_filter.ref = worksheet.dimensions
+        ws.freeze_panes = "A2"
+        ws.auto_filter.ref = ws.dimensions
 
-        for cells in worksheet.columns:
-            max_length = 0
+        for cells in ws.columns:
             letter = cells[0].column_letter
 
-            for cell in cells:
-                if cell.value is not None:
-                    max_length = max(
-                        max_length,
-                        len(str(cell.value))
-                    )
+            max_length = max(
+                [
+                    len(str(c.value))
+                    for c in cells
+                    if c.value is not None
+                ] + [12]
+            )
 
-            worksheet.column_dimensions[letter].width = min(
-                max(max_length + 2, 12),
+            ws.column_dimensions[letter].width = min(
+                max_length + 2,
                 35
             )
 
@@ -611,7 +584,7 @@ def dataframe_to_excel(data, sheet_name="Data SIHARGA"):
 
 
 # =========================================================
-# 9. SESSION STATE
+# 7. SESSION STATE
 # =========================================================
 if "all_data" not in st.session_state:
     st.session_state.all_data = pd.DataFrame(
@@ -626,9 +599,10 @@ if "loaded_files" not in st.session_state:
 
 
 # =========================================================
-# 10. MENU SAMPING
+# 8. NAVIGASI
 # =========================================================
 with st.sidebar:
+
     st.markdown("## 🏛️ BPS KOTA BENGKULU")
     st.markdown("# SIHARGA")
     st.caption("Sistem Informasi Harga")
@@ -640,6 +614,7 @@ with st.sidebar:
         [
             "Beranda",
             "Upload Data Excel",
+            "Pencarian Data",
             "Data IHK",
             "Inflasi",
             "Deflasi",
@@ -650,8 +625,9 @@ with st.sidebar:
     )
 
     st.divider()
+
     st.caption(
-        "Data bersumber dari file Excel BPS yang diunggah."
+        "Sumber data: Excel BPS yang diunggah."
     )
 
 
@@ -669,118 +645,121 @@ latest = (
 
 
 # =========================================================
-# 11. BERANDA
+# 9. BERANDA
 # =========================================================
 if menu == "Beranda":
 
     st.markdown("""
     <div class="hero">
-        <div style="font-weight:700;color:#E7C9A5;">
+        <div class="hero-label">
             SISTEM INFORMASI HARGA
         </div>
         <h1>SIHARGA</h1>
         <p>
-        Pengolahan, pemantauan, dan analisis
-        Indeks Harga Konsumen Kota Bengkulu.
+        Dashboard informasi Indeks Harga Konsumen,
+        inflasi, dan perkembangan harga Kota Bengkulu.
         </p>
     </div>
     """, unsafe_allow_html=True)
 
     if not has_data:
+
         st.info(
-            "Belum ada data. Silakan buka menu "
-            "**Upload Data Excel** untuk mengunggah data."
+            "Belum ada data. Silakan unggah file Excel "
+            "melalui menu Upload Data Excel."
         )
 
-        st.markdown("### Alur Penggunaan")
+        c1, c2, c3 = st.columns(3)
 
-        a, b, c = st.columns(3)
-
-        a.markdown(
-            "**1. Upload Data**\n\n"
-            "Pilih file Excel bahan rilis BPS."
+        c1.markdown(
+            "### 📂 Upload Data\n"
+            "Unggah file Excel BPS."
         )
 
-        b.markdown(
-            "**2. Proses Otomatis**\n\n"
-            "Sistem membaca data IHK, inflasi, deflasi, "
-            "andil, dan komoditas."
+        c2.markdown(
+            "### 🔎 Cari Data\n"
+            "Cari komoditas dan indikator harga."
         )
 
-        c.markdown(
-            "**3. Lihat Hasil**\n\n"
-            "Lihat dashboard, grafik, analisis, dan laporan."
+        c3.markdown(
+            "### 📊 Analisis\n"
+            "Lihat grafik dan laporan."
         )
 
     else:
+
         st.caption(
             f"Wilayah: {latest['Nama Kota']} | "
             f"Periode terbaru: {period_name(latest)}"
         )
 
-        k1, k2, k3, k4 = st.columns(4)
+        c1, c2, c3, c4 = st.columns(4)
 
-        k1.metric(
+        c1.metric(
             "IHK Umum",
             fmt_num(latest["IHK"])
         )
 
-        k2.metric(
-            "Inflasi / Deflasi MtM",
-            fmt_pct(latest["Inflasi MtM"]),
-            status_rate(latest["Inflasi MtM"])
+        c2.metric(
+            "Inflasi MtM",
+            fmt_pct(latest["Inflasi MtM"])
         )
 
-        k3.metric(
+        c3.metric(
             "Inflasi YtD",
             fmt_pct(latest["Inflasi YtD"])
         )
 
-        k4.metric(
+        c4.metric(
             "Inflasi YoY",
             fmt_pct(latest["Inflasi YoY"])
         )
 
         st.markdown(
-            '<div class="section">Analisis Otomatis Periode Terbaru</div>',
+            '<div class="section-title">Analisis Periode Terbaru</div>',
             unsafe_allow_html=True
         )
 
         with st.container(border=True):
-            for i, sentence in enumerate(analysis_text(data)):
-                st.write(f"{i + 1}. {sentence}")
+            for sentence in analysis_text(data):
+                st.write("• " + sentence)
 
-        st.markdown("### Ringkasan Komoditas")
+        st.markdown(
+            '<div class="section-title">Komoditas dengan Andil Terbesar</div>',
+            unsafe_allow_html=True
+        )
 
         latest_rows = data[
             data["Periode"] == latest["Periode"]
         ].copy()
 
-        commodities = latest_rows[
+        items = latest_rows[
             latest_rows["Flag"] == 3
         ].copy()
 
-        if not commodities.empty:
-            commodities["Andil MtM"] = pd.to_numeric(
-                commodities["Andil MtM"],
+        if not items.empty:
+
+            items["Andil MtM"] = pd.to_numeric(
+                items["Andil MtM"],
                 errors="coerce"
             )
 
-            positive = commodities.nlargest(
-                5,
-                "Andil MtM"
-            )
-
-            negative = commodities.nsmallest(
-                5,
-                "Andil MtM"
+            items = items.dropna(
+                subset=["Andil MtM"]
             )
 
             left, right = st.columns(2)
 
-            with left:
-                st.markdown("**Andil Inflasi Terbesar**")
+            positive = items[
+                items["Andil MtM"] > 0
+            ].nlargest(5, "Andil MtM")
 
+            negative = items[
+                items["Andil MtM"] < 0
+            ].nsmallest(5, "Andil MtM")
+
+            with left:
+                st.markdown("**Pendorong inflasi**")
                 st.dataframe(
                     positive[
                         [
@@ -788,16 +767,13 @@ if menu == "Beranda":
                             "Inflasi MtM",
                             "Andil MtM"
                         ]
-                    ].rename(
-                        columns={"Nama Komoditas": "Komoditas"}
-                    ),
+                    ],
                     hide_index=True,
                     use_container_width=True
                 )
 
             with right:
-                st.markdown("**Andil Deflasi Terbesar**")
-
+                st.markdown("**Pendorong deflasi**")
                 st.dataframe(
                     negative[
                         [
@@ -805,16 +781,14 @@ if menu == "Beranda":
                             "Inflasi MtM",
                             "Andil MtM"
                         ]
-                    ].rename(
-                        columns={"Nama Komoditas": "Komoditas"}
-                    ),
+                    ],
                     hide_index=True,
                     use_container_width=True
                 )
 
 
 # =========================================================
-# 12. UPLOAD DATA EXCEL
+# 10. UPLOAD DATA EXCEL
 # =========================================================
 elif menu == "Upload Data Excel":
 
@@ -822,31 +796,27 @@ elif menu == "Upload Data Excel":
     <div class="hero">
         <h1>Upload Data Excel</h1>
         <p>
-        Unggah file bahan rilis inflasi BPS
-        untuk diproses secara otomatis.
+        Unggah data bahan rilis BPS untuk diproses
+        menjadi informasi SIHARGA.
         </p>
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("### Cara Mengunggah")
-
-    st.write("1. Pilih file Excel berformat .xlsx atau .xls.")
-    st.write("2. Sistem mencari baris judul kolom secara otomatis.")
-    st.write("3. Data akan dibaca dan ditampilkan.")
-    st.write("4. Unggah file bulan lain untuk menambah riwayat data.")
+    st.markdown("### Pilih file Excel")
 
     files = st.file_uploader(
-        "Pilih satu atau beberapa file Excel",
+        "Unggah file Excel (.xlsx atau .xls)",
         type=["xlsx", "xls"],
         accept_multiple_files=True
     )
 
     if files:
+
         for uploaded in files:
 
             if uploaded.name in st.session_state.loaded_files:
                 st.warning(
-                    f"{uploaded.name} sudah pernah diunggah."
+                    f"{uploaded.name} sudah diunggah."
                 )
                 continue
 
@@ -876,7 +846,7 @@ elif menu == "Upload Data Excel":
 
             except Exception as error:
                 st.error(
-                    f"Gagal membaca {uploaded.name}: {error}"
+                    f"Gagal membaca file: {error}"
                 )
 
     if not st.session_state.all_data.empty:
@@ -895,18 +865,14 @@ elif menu == "Upload Data Excel":
         )
 
         combined = combined.sort_values(
-            [
-                "Periode",
-                "Flag",
-                "Kode Komoditas"
-            ]
+            ["Periode", "Flag", "Kode Komoditas"]
         )
 
         st.session_state.all_data = combined
 
-        st.markdown("### Data yang Sudah Masuk")
+        st.markdown("### Data yang sudah masuk")
 
-        c1, c2 = st.columns(2)
+        c1, c2, c3 = st.columns(3)
 
         c1.metric(
             "Jumlah Periode",
@@ -914,35 +880,27 @@ elif menu == "Upload Data Excel":
         )
 
         c2.metric(
-            "Jumlah Baris Data",
+            "Jumlah Baris",
             len(combined)
         )
 
+        c3.metric(
+            "Jumlah Komoditas",
+            combined["Nama Komoditas"].nunique()
+        )
+
         st.dataframe(
-            combined[
-                [
-                    "Tahun",
-                    "Bulan",
-                    "Nama Kota",
-                    "Kode Komoditas",
-                    "Nama Komoditas",
-                    "Flag",
-                    "IHK",
-                    "Inflasi MtM",
-                    "Inflasi YtD",
-                    "Inflasi YoY"
-                ]
-            ].tail(30),
+            combined.tail(30),
             hide_index=True,
             use_container_width=True
         )
 
-        st.markdown("### Unduh dan Pengelolaan Data")
+        left, right = st.columns(2)
 
-        c1, c2 = st.columns(2)
+        with left:
 
-        with c1:
             if st.button("Hapus Seluruh Data Unggahan"):
+
                 st.session_state.all_data = pd.DataFrame(
                     columns=REQUIRED + [
                         "Periode",
@@ -954,25 +912,177 @@ elif menu == "Upload Data Excel":
 
                 st.rerun()
 
-        with c2:
-            excel_data = dataframe_to_excel(
-                combined,
-                "Data Gabungan"
-            )
+        with right:
 
             st.download_button(
-                "Unduh Gabungan Data Excel",
-                data=excel_data,
+                "Unduh Gabungan Excel",
+                data=dataframe_to_excel(
+                    combined,
+                    "Data Gabungan"
+                ),
                 file_name="data_siharga_gabungan.xlsx",
                 mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
             )
 
+
+# =========================================================
+# 11. PENCARIAN SELURUH DATA
+# =========================================================
+elif menu == "Pencarian Data":
+
+    st.markdown("""
+    <div class="hero">
+        <h1>Pencarian Data SIHARGA</h1>
+        <p>
+        Temukan informasi komoditas, kelompok pengeluaran,
+        kode, periode, IHK, inflasi, dan andil.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
+    if not has_data:
+
+        st.info(
+            "Silakan unggah data Excel terlebih dahulu."
+        )
+
     else:
-        st.info("Belum ada file yang diunggah.")
+
+        st.markdown("### Cari informasi")
+
+        query = st.text_input(
+            "Ketik kata kunci pencarian",
+            placeholder="Contoh: beras, cabai, makanan, kode, atau periode..."
+        )
+
+        col1, col2 = st.columns(2)
+
+        with col1:
+            period_options = ["Semua Periode"] + [
+                pd.Timestamp(x).strftime("%B %Y")
+                for x in sorted(data["Periode"].dropna().unique())
+            ]
+
+            chosen_period = st.selectbox(
+                "Filter Periode",
+                period_options
+            )
+
+        with col2:
+            category_options = [
+                "Semua Jenis Data",
+                "IHK Umum",
+                "Kelompok Pengeluaran",
+                "Subkelompok",
+                "Rincian Komoditas"
+            ]
+
+            chosen_category = st.selectbox(
+                "Jenis Data",
+                category_options
+            )
+
+        result = data.copy()
+
+        # Filter periode
+        if chosen_period != "Semua Periode":
+
+            result = result[
+                result["Periode"].dt.strftime("%B %Y")
+                == chosen_period
+            ]
+
+        # Filter jenis data
+        flag_map = {
+            "IHK Umum": 0,
+            "Kelompok Pengeluaran": 1,
+            "Subkelompok": 2,
+            "Rincian Komoditas": 3
+        }
+
+        if chosen_category in flag_map:
+
+            result = result[
+                result["Flag"] == flag_map[chosen_category]
+            ]
+
+        # Cari kata kunci pada semua kolom penting
+        if query.strip():
+
+            search_columns = [
+                "Nama Komoditas",
+                "Kode Komoditas",
+                "Nama Kota",
+                "Kode Kota",
+                "Periode Label"
+            ]
+
+            mask = pd.Series(
+                False,
+                index=result.index
+            )
+
+            for col in search_columns:
+
+                if col in result.columns:
+
+                    mask = mask | result[col].astype(
+                        str
+                    ).str.contains(
+                        query.strip(),
+                        case=False,
+                        na=False,
+                        regex=False
+                    )
+
+            result = result[mask]
+
+        st.markdown("### Hasil pencarian")
+
+        st.write(
+            f"Ditemukan **{len(result)} baris data**."
+        )
+
+        if result.empty:
+
+            st.warning(
+                "Data yang dicari tidak ditemukan. "
+                "Coba kata kunci lain."
+            )
+
+        else:
+
+            display_cols = [
+                "Periode Label",
+                "Kode Komoditas",
+                "Nama Komoditas",
+                "Flag",
+                "IHK",
+                "Inflasi MtM",
+                "Inflasi YtD",
+                "Inflasi YoY",
+                "Andil MtM"
+            ]
+
+            st.dataframe(
+                result[display_cols],
+                hide_index=True,
+                use_container_width=True
+            )
+
+            st.download_button(
+                "Unduh Hasil Pencarian Excel",
+                data=dataframe_to_excel(
+                    result,
+                    "Hasil Pencarian"
+                ),
+                file_name="hasil_pencarian_siharga.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            )
 
 
 # =========================================================
-# 13. DATA IHK
+# 12. DATA IHK
 # =========================================================
 elif menu == "Data IHK":
 
@@ -980,22 +1090,24 @@ elif menu == "Data IHK":
     <div class="hero">
         <h1>Data IHK</h1>
         <p>
-        Data indeks harga konsumen menurut kelompok
-        dan rincian komoditas.
+        Informasi IHK umum, kelompok pengeluaran,
+        subkelompok, dan rincian komoditas.
         </p>
     </div>
     """, unsafe_allow_html=True)
 
     if not has_data:
-        st.info("Unggah file Excel terlebih dahulu.")
+
+        st.info("Unggah Excel terlebih dahulu.")
 
     else:
+
         periods = sorted(
             data["Periode"].dropna().unique()
         )
 
         chosen = st.selectbox(
-            "Pilih Periode",
+            "Pilih periode",
             periods,
             format_func=lambda x: pd.Timestamp(x).strftime("%B %Y")
         )
@@ -1009,13 +1121,8 @@ elif menu == "Data IHK":
         subgroups = subset[subset["Flag"] == 2]
         items = subset[subset["Flag"] == 3]
 
-        st.write(
-            f"**{len(groups)} kelompok pengeluaran** • "
-            f"**{len(subgroups)} subkelompok** • "
-            f"**{len(items)} komoditas**"
-        )
-
         if not general.empty:
+
             st.markdown("### IHK Umum")
 
             st.dataframe(
@@ -1051,19 +1158,37 @@ elif menu == "Data IHK":
             use_container_width=True
         )
 
+        st.markdown("### Subkelompok")
+
+        st.dataframe(
+            subgroups[
+                [
+                    "Kode Komoditas",
+                    "Nama Komoditas",
+                    "IHK",
+                    "Inflasi MtM",
+                    "Andil MtM"
+                ]
+            ],
+            hide_index=True,
+            use_container_width=True
+        )
+
         st.markdown("### Rincian Komoditas")
 
         search = st.text_input(
-            "Cari Nama Komoditas",
-            placeholder="Contoh: beras, cabai, daging ayam"
+            "Cari komoditas",
+            placeholder="Contoh: beras atau minyak goreng"
         )
 
         if search:
+
             items = items[
                 items["Nama Komoditas"].str.contains(
                     search,
                     case=False,
-                    na=False
+                    na=False,
+                    regex=False
                 )
             ]
 
@@ -1085,7 +1210,7 @@ elif menu == "Data IHK":
 
 
 # =========================================================
-# 14. INFLASI DAN DEFLASI
+# 13. INFLASI DAN DEFLASI
 # =========================================================
 elif menu in ["Inflasi", "Deflasi"]:
 
@@ -1095,31 +1220,32 @@ elif menu in ["Inflasi", "Deflasi"]:
         f"""
         <div class="hero">
             <h1>{menu}</h1>
-            <p>
-            Perkembangan harga konsumen Kota Bengkulu
-            berdasarkan data yang diunggah.
-            </p>
+            <p>Perkembangan harga konsumen Kota Bengkulu.</p>
         </div>
         """,
         unsafe_allow_html=True
     )
 
     if not has_data:
-        st.info("Unggah file Excel terlebih dahulu.")
+
+        st.info("Unggah Excel terlebih dahulu.")
 
     else:
+
         general = get_general(data)
 
         if general.empty:
+
             st.warning("Data IHK Umum tidak ditemukan.")
 
         else:
+
             periods = sorted(
                 general["Periode"].dropna().unique()
             )
 
             chosen = st.selectbox(
-                "Pilih Periode",
+                "Pilih periode",
                 periods,
                 index=len(periods) - 1,
                 format_func=lambda x: pd.Timestamp(x).strftime("%B %Y")
@@ -1133,20 +1259,17 @@ elif menu in ["Inflasi", "Deflasi"]:
 
             c1.metric(
                 "Inflasi MtM",
-                fmt_pct(row["Inflasi MtM"]),
-                status_rate(row["Inflasi MtM"])
+                fmt_pct(row["Inflasi MtM"])
             )
 
             c2.metric(
                 "Inflasi YtD",
-                fmt_pct(row["Inflasi YtD"]),
-                status_rate(row["Inflasi YtD"])
+                fmt_pct(row["Inflasi YtD"])
             )
 
             c3.metric(
                 "Inflasi YoY",
-                fmt_pct(row["Inflasi YoY"]),
-                status_rate(row["Inflasi YoY"])
+                fmt_pct(row["Inflasi YoY"])
             )
 
             st.markdown("### Penjelasan")
@@ -1154,12 +1277,9 @@ elif menu in ["Inflasi", "Deflasi"]:
             for sentence in analysis_text(data, chosen):
                 st.write("• " + sentence)
 
-            month_data = data[
-                data["Periode"] == chosen
-            ].copy()
-
-            items = month_data[
-                month_data["Flag"] == 3
+            items = data[
+                (data["Periode"] == chosen)
+                & (data["Flag"] == 3)
             ].copy()
 
             items["Andil MtM"] = pd.to_numeric(
@@ -1167,52 +1287,54 @@ elif menu in ["Inflasi", "Deflasi"]:
                 errors="coerce"
             )
 
-            if not items.empty:
+            if is_inflation:
 
-                if is_inflation:
-                    result = items[
-                        items["Andil MtM"] > 0
-                    ].sort_values(
-                        "Andil MtM",
-                        ascending=False
-                    )
+                result = items[
+                    items["Andil MtM"] > 0
+                ].sort_values(
+                    "Andil MtM",
+                    ascending=False
+                )
 
-                    title = "Komoditas dengan Andil Positif"
+                title = "Komoditas dengan Andil Positif"
 
-                else:
-                    result = items[
-                        items["Andil MtM"] < 0
-                    ].sort_values(
-                        "Andil MtM",
-                        ascending=True
-                    )
+            else:
 
-                    title = "Komoditas dengan Andil Negatif"
+                result = items[
+                    items["Andil MtM"] < 0
+                ].sort_values(
+                    "Andil MtM",
+                    ascending=True
+                )
 
-                st.markdown(f"### {title}")
+                title = "Komoditas dengan Andil Negatif"
 
-                if result.empty:
-                    st.info(
-                        "Tidak ada komoditas pada kategori ini "
-                        "untuk periode yang dipilih."
-                    )
-                else:
-                    st.dataframe(
-                        result[
-                            [
-                                "Nama Komoditas",
-                                "IHK",
-                                "Inflasi MtM",
-                                "Andil MtM"
-                            ]
-                        ],
-                        hide_index=True,
-                        use_container_width=True
-                    )
+            st.markdown(f"### {title}")
+
+            if result.empty:
+
+                st.info(
+                    "Tidak ada komoditas pada kategori ini."
+                )
+
+            else:
+
+                st.dataframe(
+                    result[
+                        [
+                            "Nama Komoditas",
+                            "IHK",
+                            "Inflasi MtM",
+                            "Andil MtM"
+                        ]
+                    ],
+                    hide_index=True,
+                    use_container_width=True
+                )
 
 
 # =========================================================
-# 15. ANALISIS HARGA
+# 14. ANALISIS HARGA
 # =========================================================
 elif menu == "Analisis Harga":
 
@@ -1220,22 +1342,24 @@ elif menu == "Analisis Harga":
     <div class="hero">
         <h1>Analisis Harga</h1>
         <p>
-        Identifikasi kelompok dan komoditas
-        yang berkontribusi terhadap perubahan harga.
+        Analisis kelompok pengeluaran dan komoditas
+        berdasarkan perubahan andil.
         </p>
     </div>
     """, unsafe_allow_html=True)
 
     if not has_data:
-        st.info("Unggah file Excel terlebih dahulu.")
+
+        st.info("Unggah Excel terlebih dahulu.")
 
     else:
+
         periods = sorted(
             data["Periode"].dropna().unique()
         )
 
         chosen = st.selectbox(
-            "Periode Analisis",
+            "Periode analisis",
             periods,
             index=len(periods) - 1,
             format_func=lambda x: pd.Timestamp(x).strftime("%B %Y")
@@ -1245,17 +1369,6 @@ elif menu == "Analisis Harga":
             data["Periode"] == chosen
         ].copy()
 
-        # Pastikan kolom numerik sebelum pengurutan
-        for col in [
-            "IHK",
-            "Inflasi MtM",
-            "Andil MtM"
-        ]:
-            subset[col] = pd.to_numeric(
-                subset[col],
-                errors="coerce"
-            )
-
         groups = subset[
             subset["Flag"] == 1
         ].copy()
@@ -1264,218 +1377,170 @@ elif menu == "Analisis Harga":
             subset["Flag"] == 3
         ].copy()
 
-        # Analisis kelompok pengeluaran
+        for col in [
+            "IHK",
+            "Inflasi MtM",
+            "Andil MtM"
+        ]:
+
+            groups[col] = pd.to_numeric(
+                groups[col],
+                errors="coerce"
+            )
+
+            items[col] = pd.to_numeric(
+                items[col],
+                errors="coerce"
+            )
+
         st.markdown("### Analisis Kelompok Pengeluaran")
 
+        groups = groups.dropna(
+            subset=["Andil MtM"]
+        )
+
         if groups.empty:
-            st.info(
-                "Data kelompok pengeluaran tidak ditemukan "
-                "untuk periode ini."
-            )
+
+            st.info("Data andil kelompok belum tersedia.")
 
         else:
-            groups = groups.dropna(
-                subset=["Andil MtM"]
+
+            groups = groups.sort_values(
+                "Andil MtM",
+                ascending=False
             )
 
-            if groups.empty:
-                st.info(
-                    "Nilai andil kelompok pengeluaran belum tersedia."
-                )
-            else:
-                group_sort = groups.sort_values(
-                    "Andil MtM",
-                    ascending=False
-                )
-
-                st.dataframe(
-                    group_sort[
-                        [
-                            "Nama Komoditas",
-                            "IHK",
-                            "Inflasi MtM",
-                            "Andil MtM"
-                        ]
-                    ],
-                    hide_index=True,
-                    use_container_width=True
-                )
-
-                group_sort["Kategori Andil"] = group_sort[
-                    "Andil MtM"
-                ].apply(
-                    lambda x: (
-                        "Andil Positif"
-                        if x >= 0
-                        else "Andil Negatif"
-                    )
-                )
-
-                group_chart = alt.Chart(
-                    group_sort
-                ).mark_bar().encode(
-                    x=alt.X(
-                        "Andil MtM:Q",
-                        title="Andil MtM"
-                    ),
-                    y=alt.Y(
-                        "Nama Komoditas:N",
-                        sort="-x",
-                        title=None
-                    ),
-                    color=alt.Color(
-                        "Kategori Andil:N",
-                        scale=alt.Scale(
-                            domain=[
-                                "Andil Positif",
-                                "Andil Negatif"
-                            ],
-                            range=[RED, GREEN]
-                        ),
-                        legend=None
-                    ),
-                    tooltip=[
+            st.dataframe(
+                groups[
+                    [
                         "Nama Komoditas",
+                        "IHK",
                         "Inflasi MtM",
                         "Andil MtM"
                     ]
-                ).properties(height=360)
+                ],
+                hide_index=True,
+                use_container_width=True
+            )
 
-                st.altair_chart(
-                    group_chart,
-                    use_container_width=True
-                )
+            group_chart = alt.Chart(
+                groups
+            ).mark_bar().encode(
+                x=alt.X(
+                    "Andil MtM:Q",
+                    title="Andil MtM"
+                ),
+                y=alt.Y(
+                    "Nama Komoditas:N",
+                    sort="-x",
+                    title=None
+                ),
+                color=alt.condition(
+                    alt.datum["Andil MtM"] >= 0,
+                    alt.value(BLUE),
+                    alt.value(RED)
+                ),
+                tooltip=[
+                    "Nama Komoditas",
+                    "Inflasi MtM",
+                    "Andil MtM"
+                ]
+            ).properties(height=350)
 
-        # Analisis komoditas
+            st.altair_chart(
+                group_chart,
+                use_container_width=True
+            )
+
         st.markdown(
             "### Komoditas dengan Perubahan Andil Terbesar"
         )
 
+        items = items.dropna(
+            subset=["Andil MtM"]
+        )
+
         if items.empty:
+
             st.info(
-                "Data komoditas tidak ditemukan untuk periode ini."
+                "Nilai andil komoditas belum tersedia."
             )
 
         else:
-            items["Andil MtM"] = pd.to_numeric(
-                items["Andil MtM"],
-                errors="coerce"
+
+            positive = items[
+                items["Andil MtM"] > 0
+            ].nlargest(
+                10,
+                "Andil MtM"
             )
 
-            items["Inflasi MtM"] = pd.to_numeric(
-                items["Inflasi MtM"],
-                errors="coerce"
+            negative = items[
+                items["Andil MtM"] < 0
+            ].nsmallest(
+                10,
+                "Andil MtM"
             )
 
-            items["IHK"] = pd.to_numeric(
-                items["IHK"],
-                errors="coerce"
+            top = pd.concat(
+                [positive, negative],
+                ignore_index=True
+            ).drop_duplicates(
+                subset=["Kode Komoditas"]
             )
 
-            items = items.dropna(
-                subset=["Andil MtM"]
+            st.dataframe(
+                top[
+                    [
+                        "Kode Komoditas",
+                        "Nama Komoditas",
+                        "IHK",
+                        "Inflasi MtM",
+                        "Andil MtM"
+                    ]
+                ],
+                hide_index=True,
+                use_container_width=True
             )
 
-            if items.empty:
+            st.markdown("### Hasil Analisis")
+
+            if not positive.empty:
+
+                p = positive.iloc[0]
+
+                st.write(
+                    f"Komoditas dengan andil positif terbesar "
+                    f"adalah **{p['Nama Komoditas']}**, "
+                    f"dengan andil sebesar "
+                    f"**{fmt_num(p['Andil MtM'], 4)}**."
+                )
+
+            if not negative.empty:
+
+                n = negative.iloc[0]
+
+                st.write(
+                    f"Komoditas dengan andil negatif terbesar "
+                    f"adalah **{n['Nama Komoditas']}**, "
+                    f"dengan andil sebesar "
+                    f"**{fmt_num(n['Andil MtM'], 4)}**."
+                )
+
+            if positive.empty and negative.empty:
+
                 st.info(
-                    "Nilai Andil MtM pada data komoditas "
-                    "belum tersedia atau belum terbaca sebagai angka."
+                    "Tidak ditemukan andil positif atau negatif."
                 )
 
-            else:
-                positive = items.nlargest(
-                    10,
-                    "Andil MtM"
-                )
-
-                negative = items.nsmallest(
-                    10,
-                    "Andil MtM"
-                )
-
-                top = pd.concat(
-                    [positive, negative],
-                    ignore_index=True
-                )
-
-                top = top.drop_duplicates(
-                    subset=["Kode Komoditas"]
-                )
-
-                top = top.sort_values(
-                    "Andil MtM",
-                    ascending=False
-                )
-
-                st.dataframe(
-                    top[
-                        [
-                            "Kode Komoditas",
-                            "Nama Komoditas",
-                            "IHK",
-                            "Inflasi MtM",
-                            "Andil MtM"
-                        ]
-                    ],
-                    hide_index=True,
-                    use_container_width=True
-                )
-
-                # Narasi komoditas positif dan negatif
-                positive_rows = items[
-                    items["Andil MtM"] > 0
-                ].sort_values(
-                    "Andil MtM",
-                    ascending=False
-                )
-
-                negative_rows = items[
-                    items["Andil MtM"] < 0
-                ].sort_values(
-                    "Andil MtM",
-                    ascending=True
-                )
-
-                st.markdown("### Hasil Analisis Komoditas")
-
-                if not positive_rows.empty:
-                    p = positive_rows.iloc[0]
-
-                    st.write(
-                        f"Komoditas dengan andil positif terbesar "
-                        f"adalah **{p['Nama Komoditas']}**, "
-                        f"dengan andil sebesar "
-                        f"**{fmt_num(p['Andil MtM'], 4)}** "
-                        f"dan inflasi komoditas sebesar "
-                        f"**{fmt_pct(p['Inflasi MtM'])}**."
-                    )
-
-                if not negative_rows.empty:
-                    n = negative_rows.iloc[0]
-
-                    st.write(
-                        f"Komoditas dengan andil negatif terbesar "
-                        f"adalah **{n['Nama Komoditas']}**, "
-                        f"dengan andil sebesar "
-                        f"**{fmt_num(n['Andil MtM'], 4)}** "
-                        f"dan perubahan harga sebesar "
-                        f"**{fmt_pct(n['Inflasi MtM'])}**."
-                    )
-
-                if positive_rows.empty and negative_rows.empty:
-                    st.info(
-                        "Tidak ditemukan andil positif atau negatif "
-                        "pada komoditas periode ini."
-                    )
-
-        st.markdown("### Narasi Analisis Umum")
+        st.markdown("### Analisis Inflasi Umum")
 
         for sentence in analysis_text(data, chosen):
             st.write("• " + sentence)
 
 
 # =========================================================
-# 16. VISUALISASI DATA
+# 15. VISUALISASI DATA
 # =========================================================
 elif menu == "Visualisasi Data":
 
@@ -1490,24 +1555,25 @@ elif menu == "Visualisasi Data":
     """, unsafe_allow_html=True)
 
     if not has_data:
-        st.info("Unggah file Excel terlebih dahulu.")
+
+        st.info("Unggah Excel terlebih dahulu.")
 
     else:
+
         general = get_general(data).copy()
 
-        # Perbaikan tipe data tanggal
         general["Periode"] = pd.to_datetime(
             general["Periode"],
             errors="coerce"
         )
 
-        # Perbaikan tipe data angka
         for col in [
             "IHK",
             "Inflasi MtM",
             "Inflasi YtD",
             "Inflasi YoY"
         ]:
+
             general[col] = pd.to_numeric(
                 general[col],
                 errors="coerce"
@@ -1515,21 +1581,18 @@ elif menu == "Visualisasi Data":
 
         general = general.dropna(
             subset=["Periode"]
-        )
-
-        general = general.sort_values(
-            "Periode"
-        )
+        ).sort_values("Periode")
 
         if general.empty:
+
             st.warning(
-                "Data IHK Umum tidak tersedia untuk divisualisasikan."
+                "Data IHK Umum tidak tersedia."
             )
 
         else:
+
             chart_data = general.copy()
 
-            # Format tanggal setelah dipastikan datetime
             chart_data["Periode Label"] = (
                 chart_data["Periode"].dt.strftime("%b %Y")
             )
@@ -1541,11 +1604,13 @@ elif menu == "Visualisasi Data":
             )
 
             if not ihk_data.empty:
+
                 chart_ihk = alt.Chart(
                     ihk_data
                 ).mark_line(
                     point=True,
-                    strokeWidth=3
+                    strokeWidth=3,
+                    color=BLUE
                 ).encode(
                     x=alt.X(
                         "Periode Label:N",
@@ -1562,14 +1627,16 @@ elif menu == "Visualisasi Data":
                         "Periode Label",
                         "IHK"
                     ]
-                ).properties(height=300)
+                ).properties(height=320)
 
                 st.altair_chart(
                     chart_ihk,
                     use_container_width=True
                 )
+
             else:
-                st.info("Nilai IHK belum tersedia.")
+
+                st.info("Data IHK tidak tersedia.")
 
             st.markdown(
                 "### Perkembangan Inflasi MtM, YtD, dan YoY"
@@ -1592,6 +1659,7 @@ elif menu == "Visualisasi Data":
             )
 
             if not long_data.empty:
+
                 chart_inflasi = alt.Chart(
                     long_data
                 ).mark_line(
@@ -1610,33 +1678,33 @@ elif menu == "Visualisasi Data":
                     ),
                     color=alt.Color(
                         "Ukuran:N",
-                        title="Jenis Inflasi"
+                        title="Indikator"
                     ),
                     tooltip=[
                         "Periode Label",
                         "Ukuran",
                         "Persentase"
                     ]
-                ).properties(height=330)
+                ).properties(height=340)
 
                 st.altair_chart(
                     chart_inflasi,
                     use_container_width=True
                 )
+
             else:
-                st.info(
-                    "Data inflasi belum tersedia untuk dibuat grafik."
-                )
+
+                st.info("Data inflasi belum tersedia.")
 
 
 # =========================================================
-# 17. LAPORAN
+# 16. LAPORAN
 # =========================================================
 elif menu == "Laporan":
 
     st.markdown("""
     <div class="hero">
-        <h1>Laporan</h1>
+        <h1>Laporan SIHARGA</h1>
         <p>
         Ringkasan IHK, inflasi, deflasi,
         dan hasil analisis komoditas.
@@ -1645,22 +1713,18 @@ elif menu == "Laporan":
     """, unsafe_allow_html=True)
 
     if not has_data:
-        st.info("Unggah file Excel terlebih dahulu.")
+
+        st.info("Unggah Excel terlebih dahulu.")
 
     else:
+
         general = get_general(data).copy()
 
         if general.empty:
-            st.warning(
-                "Data IHK Umum tidak ditemukan. "
-                "Silakan periksa data yang diunggah."
-            )
+
+            st.warning("Data IHK Umum tidak ditemukan.")
 
         else:
-            general = general.sort_values(
-                "Periode",
-                ascending=False
-            )
 
             report = general[
                 [
@@ -1675,7 +1739,10 @@ elif menu == "Laporan":
                     "Andil YtD",
                     "Andil YoY"
                 ]
-            ].copy()
+            ].sort_values(
+                ["Tahun", "Bulan"],
+                ascending=False
+            )
 
             st.markdown("### Ringkasan Bulanan")
 
@@ -1685,30 +1752,28 @@ elif menu == "Laporan":
                 use_container_width=True
             )
 
-            report_excel = dataframe_to_excel(
-                report,
-                "Ringkasan IHK"
-            )
-
             st.download_button(
                 "Unduh Ringkasan IHK Excel",
-                data=report_excel,
+                data=dataframe_to_excel(
+                    report,
+                    "Ringkasan IHK"
+                ),
                 file_name="laporan_siharga_ihk.xlsx",
                 mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
             )
-
-            st.markdown("### Laporan Analisis")
 
             periods = sorted(
                 general["Periode"].dropna().unique()
             )
 
             chosen = st.selectbox(
-                "Pilih Periode Laporan",
+                "Pilih periode laporan",
                 periods,
                 index=len(periods) - 1,
                 format_func=lambda x: pd.Timestamp(x).strftime("%B %Y")
             )
+
+            st.markdown("### Narasi Analisis")
 
             narratives = analysis_text(
                 data,
@@ -1718,7 +1783,6 @@ elif menu == "Laporan":
             for sentence in narratives:
                 st.write("• " + sentence)
 
-            # Rincian komoditas untuk laporan
             selected_items = data[
                 (data["Periode"] == chosen)
                 & (data["Flag"] == 3)
@@ -1729,68 +1793,67 @@ elif menu == "Laporan":
                 errors="coerce"
             )
 
+            selected_items = selected_items.dropna(
+                subset=["Andil MtM"]
+            )
+
             if not selected_items.empty:
+
+                top = pd.concat(
+                    [
+                        selected_items.nlargest(
+                            10,
+                            "Andil MtM"
+                        ),
+                        selected_items.nsmallest(
+                            10,
+                            "Andil MtM"
+                        )
+                    ],
+                    ignore_index=True
+                ).drop_duplicates(
+                    subset=["Kode Komoditas"]
+                )
+
                 st.markdown(
                     "### Komoditas dengan Andil Terbesar"
                 )
 
-                selected_items = selected_items.dropna(
-                    subset=["Andil MtM"]
+                st.dataframe(
+                    top[
+                        [
+                            "Kode Komoditas",
+                            "Nama Komoditas",
+                            "IHK",
+                            "Inflasi MtM",
+                            "Andil MtM"
+                        ]
+                    ],
+                    hide_index=True,
+                    use_container_width=True
                 )
 
-                if not selected_items.empty:
-                    top_items = pd.concat(
-                        [
-                            selected_items.nlargest(
-                                10,
-                                "Andil MtM"
-                            ),
-                            selected_items.nsmallest(
-                                10,
-                                "Andil MtM"
-                            )
-                        ],
-                        ignore_index=True
-                    ).drop_duplicates(
-                        subset=["Kode Komoditas"]
-                    )
-
-                    st.dataframe(
-                        top_items[
-                            [
-                                "Kode Komoditas",
-                                "Nama Komoditas",
-                                "IHK",
-                                "Inflasi MtM",
-                                "Andil MtM"
-                            ]
-                        ],
-                        hide_index=True,
-                        use_container_width=True
-                    )
-
-                    commodity_excel = dataframe_to_excel(
-                        top_items,
-                        "Komoditas"
-                    )
-
-                    st.download_button(
-                        "Unduh Rincian Komoditas Excel",
-                        data=commodity_excel,
-                        file_name="rincian_komoditas_siharga.xlsx",
-                        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-                    )
+                st.download_button(
+                    "Unduh Rincian Komoditas Excel",
+                    data=dataframe_to_excel(
+                        top,
+                        "Rincian Komoditas"
+                    ),
+                    file_name="rincian_komoditas_siharga.xlsx",
+                    mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                )
 
             report_text = (
-                "LAPORAN ANALISIS SIHARGA - BPS KOTA BENGKULU\n\n"
+                "LAPORAN ANALISIS SIHARGA\n"
+                "BPS KOTA BENGKULU\n\n"
                 + "\n".join(
-                    f"{i + 1}. {line}"
-                    for i, line in enumerate(narratives)
+                    f"{i+1}. {x}"
+                    for i, x in enumerate(narratives)
                 )
             )
 
             st.download_button(
-                "Unduh Narasi Analisis TXT",
+                "Unduh Narasi Laporan TXT",
                 data=report_text.encode("utf-8"),
                 file_name="analisis_siharga.txt",
                 mime="text/plain"
@@ -1798,16 +1861,12 @@ elif menu == "Laporan":
 
 
 # =========================================================
-# 18. FOOTER
+# 17. FOOTER
 # =========================================================
 st.markdown("""
-<div style="
-    text-align:center;
-    color:#76685B;
-    font-size:12px;
-    padding:25px 0 10px;
-">
+<div class="footer">
     © 2026 SIHARGA · BPS Kota Bengkulu
-    · Pengolahan berdasarkan file Excel yang diunggah
+    <br>
+    Sistem Informasi Harga dan Analisis IHK
 </div>
 """, unsafe_allow_html=True)
