@@ -111,7 +111,7 @@ def nav_icon_css():
         )
         url = "data:image/svg+xml," + quote(icon)
         rules.append(
-            '[data-testid="stSidebar"] div[role="radiogroup"] > label:nth-child('
+            '[data-testid="stSidebar"] [role="radiogroup"] > :nth-child('
             + str(i)
             + ') p::before{-webkit-mask-image:url("' + url
             + '");mask-image:url("' + url + '");}'
@@ -190,33 +190,54 @@ html, body, [class*="css"] {
     margin-bottom: 4px;
 }
 
-[data-testid="stSidebar"] div[role="radiogroup"] { gap: 4px; }
-[data-testid="stSidebar"] div[role="radiogroup"] > label {
+[data-testid="stSidebar"] [role="radiogroup"] { gap: 4px; }
+
+/* item menu (Streamlit baru: stRadioOption, versi lama: label baseweb) */
+[data-testid="stSidebar"] [data-testid="stRadioOption"],
+[data-testid="stSidebar"] label[data-baseweb="radio"] {
     width: 100%;
     margin: 0;
     padding: 11px 13px;
     border-radius: 10px;
     cursor: pointer;
     transition: background .15s;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
 }
-[data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child {
-    display: none;
+
+/* sembunyikan lingkaran radio */
+[data-testid="stSidebar"] [data-testid="stRadioOption"] div:not(:has([data-testid="stMarkdownContainer"])):not([data-testid="stMarkdownContainer"]) {
+    display: none !important;
 }
-[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {
+[data-testid="stSidebar"] label[data-baseweb="radio"] > div:first-child:not(:has([data-testid="stMarkdownContainer"])) {
+    display: none !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadioOption"]:hover,
+[data-testid="stSidebar"] label[data-baseweb="radio"]:hover {
     background: #ffffff1a;
 }
-[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {
+
+/* item aktif */
+[data-testid="stSidebar"] [data-testid="stRadioOption"][data-selected="true"] {
     background: linear-gradient(90deg, #1769E0, #2D8CE5);
     box-shadow: 0 6px 16px #1769e04d;
 }
-[data-testid="stSidebar"] div[role="radiogroup"] p {
+[data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked) {
+    background: linear-gradient(90deg, #1769E0, #2D8CE5);
+    box-shadow: 0 6px 16px #1769e04d;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] p {
     font-size: 13px;
     font-weight: 600;
     display: flex;
     align-items: center;
     line-height: 1.3;
+    margin: 0;
 }
-[data-testid="stSidebar"] div[role="radiogroup"] p::before {
+[data-testid="stSidebar"] [role="radiogroup"] p::before {
     content: "";
     display: inline-block;
     width: 18px;
